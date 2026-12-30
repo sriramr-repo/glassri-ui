@@ -1,0 +1,55 @@
+{
+  "author": "Sriram Ramanan",
+  "description": "Glassri UI. A luxury glass component pack for React. Matte Liquid Glass surfaces, champagne accents, accessible controls, AI and CRM interface sets, zero runtime dependencies.",
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./glassri.css": "./src/glassri.css"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://github.com/sriramr-repo/glassri-ui",
+  "keywords": [
+    "react",
+    "ui",
+    "glassmorphism",
+    "liquid-glass",
+    "components",
+    "dashboard",
+    "luxury",
+    "crm",
+    "charts"
+  ],
+  "license": "MIT",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "name": "glassri-ui",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sriramr-repo/glassri-ui.git"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "types": "./src/index.ts",
+  "version": "0.3.0"
+}
