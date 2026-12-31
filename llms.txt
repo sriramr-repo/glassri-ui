@@ -1,0 +1,283 @@
+# Glassri UI
+
+> Glassri UI is a luxury glass component pack for React. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, voice, gamification, maps, gantt, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second. Original implementation, MIT license, built by Sri.
+
+Machine readable component index for coding agents. Current release: 0.5.0 with 125 components. The 0.5.0 families are indexed in their own section near the end of this file, grouped by family in the same one line format.
+
+## Install
+
+```bash
+npm install glassri-ui
+```
+
+Or copy the `src/` files (`components.tsx`, `liquid.tsx`, `micro.tsx`, `surfaces.tsx`, `families.tsx`, `depth.tsx`, `play.tsx`) and `src/glassri.css` straight into your project. The source is yours either way.
+
+Requirements: React 18 or newer, React DOM 18 or newer. Works with Next.js, Vite, and any React setup. No Tailwind required. Zero runtime dependencies.
+
+## Usage
+
+```tsx
+import { GlassButton, GlassCard, GlassTabs } from "glassri-ui";
+import "glassri-ui/glassri.css";
+
+export function Example() {
+  return (
+    <div className="glassri">
+      <GlassCard>
+        <h2>Welcome to the atelier</h2>
+        <GlassButton variant="gold">Open the vault</GlassButton>
+      </GlassCard>
+    </div>
+  );
+}
+```
+
+Rules that always apply:
+
+- Import the stylesheet once: `import "glassri-ui/glassri.css";`
+- Wrap the app, or any subtree, in the `glassri` class so design tokens and the font stack apply. Add `glassri-light` alongside it for the light theme.
+- Import components by name from `glassri-ui`. Every component also exports its props type, for example `GlassButtonProps`.
+- Controlled components take `value` or `checked` plus `onChange`. Where a component offers `defaultValue` or `defaultChecked`, it can run uncontrolled.
+- Theme by overriding CSS custom properties on `.glassri`, for example `--glassri-champagne`, `--glassri-radius`, `--glassri-blur`. Do not fork component CSS for a color change.
+
+## Design rules
+
+- Matte Liquid Glass on every surface: translucent panels, backdrop blur, hairline luminous borders, soft inner highlight, depth layered over the ambient background, zero flat opaque panels. A soft inner light, never glare, never reflection streaks.
+- Champagne gold for the moments that matter. Emerald, sapphire, amethyst, and rose as supporting tones.
+- Reading first: calm readable centers, text contrast holds over any backdrop, decoration never competes with content.
+- Symmetry and one font scale across phone, tablet, and desktop. Snap fit grids reflow and fill width evenly at every viewport.
+- Smooth motion: one shared spring-like easing language, transform and opacity only, hover and press states on every interactive element, overlays animate in and out.
+- Refraction tiers: Chromium bends light at the rim through an SVG displacement map, Safari and Firefox take the frost tier, reduced transparency and forced colors take the solid tier. Pin a tier with the `tier` prop or `data-glassri-tier` for testing.
+- Material system: five elevation levels, regular and clear variants (clear carries a 35 percent dimming layer over bright content), named looks (Clear Crystal, Frost Veil, Prism Warp, Deep Dome), one light direction token, noise microtexture, asymmetric rim light, gemstone theme token sets.
+- Accessibility built in: labels, roles, visible two-tone focus rings, full keyboard support, `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, and `forced-colors` tiers, plus a manual solid surfaces toggle. Keep labels meaningful when you compose; never strip aria props a component accepts.
+- Zero runtime dependencies. React and React DOM are peer dependencies only.
+
+## Component index: 125 components in 0.5.0
+
+Format: Name: purpose. Key props in parentheses. Required props have no question mark in the source types.
+
+### Surfaces and actions (8)
+
+- GlassCard: matte glass panel container. (children, variant, flush, hover, className, style)
+- GlassButton: primary action button, gold, emerald, ghost, and danger variants, loading state. (variant, size, loading, plus native button props)
+- GlassIconButton: round icon only button with a required accessible label. (label, plus native button props)
+- GlassBadge: small status pill with a tone dot. (children, tone, dot)
+- GlassAvatar: person avatar with initials or image and optional status dot. (name, src, size, status)
+- GlassDivider: hairline divider with an optional centered label. (label)
+- GlassEmptyState: empty list placeholder with icon, copy, and action slot. (icon, title, description, action)
+- GlassSkeleton: loading placeholder block or circle. (width, height, circle)
+
+### Controls (8)
+
+- GlassInput: labeled text field with hint and error text. (label, hint, error, icon, plus native input props)
+- GlassSearch: search field preset of GlassInput. (label, hint, error, plus native input props)
+- GlassTextarea: labeled multiline field with hint and error text. (label, hint, error, plus native textarea props)
+- GlassSelect: labeled native select with glass styling. (label, hint, plus native select props)
+- GlassSwitch: toggle row with title and description. (checked, onChange, title, description, disabled)
+- GlassCheckbox: checkbox row with title and description. (title, description, plus native input props)
+- GlassSlider: labeled range slider with formatted value readout. (label, formatValue, value, defaultValue, min, max, onChange)
+- GlassOTP: one time code entry with per digit boxes. (length, value, onChange, label)
+
+### Navigation (5)
+
+- GlassNavbar: top navigation bar with brand, links, and actions. (brand, mark, links, actions)
+- GlassSidebar: side navigation list with selected state. (heading, items, value, onChange)
+- GlassTabs: tab strip with sliding indicator, per tab accent, arrow key support. (items, value, onChange, label)
+- GlassBreadcrumb: breadcrumb trail. (items with label and href)
+- GlassPagination: page selector. (page, total, onChange)
+
+### Overlays (7)
+
+- GlassModal: dialog with Escape and backdrop close. (open, title, children, onClose, actions)
+- GlassToast: transient notification card. (title, description, icon, onClose)
+- GlassTooltip: hover and focus label around a child. (label, children)
+- GlassCommandPalette: filterable command list, arrow keys, Enter, Escape. (open, items, onClose, onSelect, placeholder)
+- GlassDropdownMenu: menu button with item list. (label, items, align)
+- GlassDrawer: side sheet panel. (open, title, children, onClose, side, actions)
+- GlassPopover: anchored floating panel from a trigger. (trigger, title, children, align)
+
+### Choices and feedback (7)
+
+- GlassSegmentedControl: segmented choice with sliding indicator. (options, value, onChange, label)
+- GlassRadioGroup: radio choice list. (label, options, value, onChange)
+- GlassCombobox: autocomplete text choice. (label, options, value, onChange, placeholder)
+- GlassAlert: inline status message with tone. (title, description, tone, onClose)
+- GlassSpinner: loading spinner with accessible label. (size, label)
+- GlassStepper: step progress indicator with optional step selection. (steps, current, onChange)
+- GlassTimeline: vertical event timeline. (items)
+
+### Commerce and calendar (2)
+
+- GlassPricingCard: pricing tier card with feature list and call to action. (name, price, period, description, features, ctaLabel, featured, badge, onSelect)
+- GlassDatePicker: calendar date field with month navigation and selected day. (label, value, onChange)
+
+### Data (4)
+
+- GlassStatCard: metric card with delta, trend, and sparkline. (label, value, delta, trend, sparkline)
+- GlassProgress: labeled progress bar. (label, value, max, showValue)
+- GlassTable: data table with caption. (columns, rows, caption)
+- GlassAccordion: expandable sections. (items, defaultOpen)
+
+### AI interfaces (7)
+
+- GlassPromptInput: prompt composer with model picker and Enter to send. (value, onChange, onSubmit, placeholder, models, model, onModelChange, modelSlot, disabled)
+- GlassChatBubble: chat message bubble by role. (role, name, time, children)
+- GlassTypingIndicator: animated typing dots with label. (label)
+- GlassAgentStatus: agent state card with detail and progress. (name, status, detail, progress)
+- GlassToolCallCard: tool call record with input, output, and duration. (name, status, input, output, duration)
+- GlassCitationChip: numbered source citation link. (index, label, href)
+- GlassStreamingText: typewriter style streamed text reveal. (text, speed, streaming)
+
+### Liquid material and surfaces (22)
+
+- GlassRefractionDefs: shared SVG displacement definitions for rim refraction. Render once per page. (strength, dispersion)
+- GlassRefractSurface: glass surface with rim refraction, calm readable center, rendering tiers, blur budget, off screen pause. (children, sizeClass, strength, radius, material, elevation, look, blur, dispersion, tier, pauseOffscreen, backdropLuminance, backdropRef, backdropElement, plus div props)
+- GlassAdaptiveSurface: surface whose tint and ink solve to hold 4.5 to 1 contrast over any backdrop, with hysteresis. (children, backdropLuminance, backdropRef, backdropElement, backdropCanvas, sampleGrid, sampleIntervalMs, preferredTone, hysteresis, targetContrast, material, elevation, look)
+- GlassLensSwitch: switch whose thumb swells into a clear lens while pressed. (checked, defaultChecked, onChange, title, description, disabled)
+- GlassLensSlider: slider whose thumb magnifies into a lens with a value bubble. (label, value, defaultValue, min, max, step, disabled, formatValue, onChange)
+- GlassElasticSlider: slider whose thumb stretches and track bulges while dragging. (label, value, defaultValue, min, max, step, disabled, formatValue, onChange)
+- GlassLensSegmented: segmented control with a draggable clear lens on the selected option. (options, value, defaultValue, onChange, label)
+- GlassMorphMenu: menu that grows out of its trigger and folds back, full keyboard support. (label, items, align, disabled, onOpenChange)
+- GlassMorphSelect: select whose trigger melts into the option list, listbox semantics. (options, value, defaultValue, onChange, label, placeholder, disabled)
+- GlassHoldToConfirm: press and hold confirm button with progress ring. (label, doneLabel, hint, duration, resetDelay, disabled, onConfirm)
+- GlassSlideToConfirm: slide thumb confirm track with keyboard path. (label, doneLabel, hint, threshold, resetDelay, disabled, onConfirm)
+- GlassCopyPill: tap to copy pill that morphs into a copied state. (text, label, copiedLabel, failedLabel, revertDelay, disabled, onCopy)
+- GlassShareBloom: share button that blooms actions out in an arc. (actions, label, icon, radius, disabled, onOpenChange)
+- GlassMergeButton: async action button, droplet melts into the body through idle, working, done. (label, workingLabel, doneLabel, state, onAction, onStateChange, onError, resetDelay, disabled)
+- GlassScrollEdge: scroll area with progressive edge fade. (children, label, fadeSize, height, maxHeight, style)
+- GlassShrinkNavbar: navbar that minimizes on scroll down and returns on scroll up. (brand, mark, links, actions, label, sticky, threshold, hysteresis, scrollTarget)
+- GlassTabBar: bottom tab bar, name pill expands, highlight stretches and snaps. (items, value, onChange, label, fixed)
+- GlassAdaptiveSidebar: sidebar that collapses to an icon rail. (items, value, onChange, heading, brand, footer, label, collapsed, defaultCollapsed, onCollapsedChange)
+- GlassSheet: bottom sheet with 40, 70, 100 percent detents and flick dismiss. (open, onClose, title, children, detents, initialDetent, onDetentChange, footer, closeLabel)
+- GlassSearchMorph: search field whose cancel pill splits off while editing. (value, defaultValue, onValueChange, onSubmit, placeholder, label, cancelLabel, defaultOpen)
+- GlassAgentPanel: folding agent rail with automations and a live call card. (agents, automations, call, title, expanded, defaultExpanded, onExpandedChange, selectedAgentId, onAgentSelect, onAutomationToggle)
+- GlassMaterialDials: live material controls for refraction, depth, dispersion, and frost as CSS variables. (value, defaultValue, onChange, label)
+
+### CRM workspace (16)
+
+- GlassPipelineBoard: drag and drop deal board with keyboard Back and Advance moves and live stage totals. (stages, deals, onMove, label)
+- GlassDealCard: deal card with value, probability bar, owner, close date, hot flag. (deal, stageLabel, draggable, dragging, onDragStart, onDragEnd)
+- GlassCustomerCard: customer summary with stage, lifetime value, health. (name, company, stage, stageTone, lifetimeValue, lastActivity, health)
+- GlassQuotaRing: animated quota progress ring. (percent, label, detail, size)
+- GlassRevenueChart: revenue area and line chart, 6 or 12 month toggle, monthly average line, hover values. (data, label, ranges, defaultRange, formatValue)
+- GlassBarChart: segment revenue bar chart. (data, label, formatValue)
+- GlassDonutChart: stage mix donut chart with legend. (data, label, centerLabel, formatValue)
+- GlassFunnelChart: stage conversion funnel chart. (data, label, formatValue)
+- GlassActivityFeed: activity list for calls, emails, meetings, notes. (items, label)
+- GlassTaskList: task checklist with due dates, priority, assignees. (tasks, onToggle, label)
+- GlassCalendar: month grid with event dots and arrow key days. (value, onChange, events, initialMonth, label)
+- GlassAgendaList: agenda entries list. (items, label)
+- GlassInvoiceCard: invoice summary, paid, pending, or overdue. (number, client, amount, status, dueDate, issuedDate)
+- GlassFilterBar: search, stage chips, owner, and sort filter row. (query, onQueryChange, stages, stage, onStageChange, owners, owner, onOwnerChange, sort, sortOptions, label)
+- GlassQuickActions: quick action button row. (actions, label)
+- GlassAppearanceSwitcher: appearance picker, named looks including Clear Crystal and Frost Veil, regular and clear materials, palette, solid surfaces toggle, frost and roundness with live preview. (looks, palettes, value, onChange)
+
+### Hooks (5, not counted in the 125)
+
+- useAdaptiveGlass: solves tint and ink for a backdrop luminance target. (options)
+- useGlassTier: reports the active refraction tier. (override)
+- useGlassVisibility: reports whether an element is on screen, for pausing work. (options)
+- usePointerRim: pointer tracked specular rim light variables for a glass element. (options)
+- useScrollShrink: scroll direction state for shrinking chrome. (options)
+
+## Theming tokens
+
+Override on `.glassri` or `.glassri-light`. Core tokens:
+
+- Color: `--glassri-ink`, `--glassri-ink-2`, `--glassri-ivory`, `--glassri-ivory-dim`, `--glassri-ivory-faint`, `--glassri-champagne`, `--glassri-champagne-bright`, `--glassri-emerald`, `--glassri-sapphire`, `--glassri-amethyst`, `--glassri-rose`, `--glassri-danger`
+- Surface: `--glassri-surface`, `--glassri-surface-strong`, `--glassri-surface-soft`, `--glassri-border`, `--glassri-border-soft`, `--glassri-shadow`, `--glassri-shadow-sm`, `--glassri-clear-dim`, `--glassri-solid-surface`, `--glassri-solid-ink`
+- Shape and blur: `--glassri-blur`, `--glassri-blur-sm`, `--glassri-blur-md`, `--glassri-blur-lg`, `--glassri-radius`, `--glassri-radius-sm`, `--glassri-radius-pill`
+- Type: `--glassri-font`, `--glassri-font-display`
+- Motion: `--glassri-ease`, `--glassri-spring`, `--glassri-spring-soft`, `--glassri-glide`, `--glassri-dur-fast`, `--glassri-dur`, `--glassri-dur-slow`
+- Focus and light: `--glassri-focus`, `--glassri-focus-ring`, `--glassri-light-angle`, `--glassri-rim-x`, `--glassri-rim-y`
+
+## Recipes
+
+Recipes are compositions of existing components, not new exports. The component count stays honest: recipes add zero components.
+
+- Auth form: GlassCard, GlassInput, GlassCheckbox, GlassButton, GlassDivider, GlassAlert, GlassOTP for the verification step.
+- Settings form: GlassCard, GlassLensSwitch, GlassMorphSelect, GlassElasticSlider, GlassSegmentedControl, GlassHoldToConfirm for destructive actions.
+- Pricing block: GlassSegmentedControl for billing period, GlassPricingCard per tier, GlassBadge on the featured tier, GlassAccordion for billing questions.
+- CRM header: GlassNavbar or GlassShrinkNavbar, GlassSearchMorph, GlassFilterBar, GlassQuickActions, GlassAvatar, GlassMorphMenu.
+- Agent console: GlassAgentPanel, GlassAgentStatus, GlassComposer or GlassPromptInput, GlassChatBubble, GlassToolCallCard, GlassCitationChip, GlassReasoningGroup, GlassApprovalCard, GlassStreamingText, GlassTypingIndicator.
+
+## 0.5.0 additions: 39 components
+
+The families below landed in 0.5.0, bringing the total to 125. Same one line format as the index above.
+
+### Voice (4)
+
+- GlassVoiceOrb: breathing voice orb for idle, listening, thinking, and talking states, level drives the swell. (state, size, level, label, hideLabel)
+- GlassWaveform: state driven waveform bars, live analyser input optional. (state, active, bars, height, stream, audioElement, levels, label)
+- GlassVoiceButton: toggle or press to talk voice button with muted state and optional status label. (state, mode, onToggle, onPressStart, onPressEnd, label, showLabel, size, disabled)
+- GlassConversationBar: call bar with orb, waveform, mute toggle, and end button. (state, statusText, muted, onMuteToggle, onEnd, onOrbPress, stream, audioElement, level, endLabel)
+
+### Gamification (4)
+
+- GlassStreakCard: streak count with week row, mini calendar, and next milestone progress. (streak, title, unit, week, calendar, nextMilestone, milestoneLabel, footer)
+- GlassMilestoneBadge: achievement badge in bronze, silver, gold, and champagne rarities, locked state with progress. (title, description, rarity, unlocked, icon, progress, earnedLabel)
+- GlassLeaderboard: ranked entries with score delta and current user highlight. (entries, title, unit, listLimit, formatScore)
+- GlassPointsFeed: points events with relative time, detail, and running total. (events, title, unit, total, now)
+
+### Map chrome (4)
+
+- GlassMapCard: glass frame over any map canvas, zoom, locate, and layers controls, attribution, overlay, and footer slots. (children, title, subtitle, height, onZoomIn, onZoomOut, onLocate, onLayers, layersActive, attribution, overlay, footer)
+- GlassMapMarker: tone pin positioned by percent with an accessible popup. (label, title, description, children, x, y, icon, tone, open, defaultOpen, onOpenChange)
+- GlassClusterPill: grouped places pill that expands on activation. (count, label, onExpand, x, y)
+- GlassRouteProgress: route track with stops, traveler dot, distance, and ETA. (progress, stops, title, distanceLabel, etaLabel)
+
+### Gantt and views (2)
+
+- GlassViewSwitcher: gantt, board, calendar, and table view switcher over one dataset. (value, onChange, options, label)
+- GlassGantt: draggable day snapped timeline bars, milestone diamonds, zoom levels, keyboard moves, today marker. (tasks, zoom, defaultZoom, onZoomChange, onTaskChange, selectedId, onSelect, today, rangeStart, rangeEnd, title, readOnly, showZoom)
+
+### AI thread depth (8)
+
+- GlassComposer: prompt composer with follow up suggestions, slash commands, and file attachments with drag drop and paste. (value, onChange, onSubmit, placeholder, models, model, onModelChange, suggestions, onSuggestion, slashCommands, onSlashCommand, enableAttachments, maxFiles, maxFileSize, accept, onAttachmentsChange, onAttachmentReject)
+- GlassSuggestionChips: follow up suggestion chips above a composer. (suggestions, onSelect, label, disabled)
+- GlassSlashMenu: slash command menu with filtering and active item. (commands, query, activeIndex, onActiveChange, onSelect, open, label)
+- GlassAttachmentChip: attached file chip with size, status, progress, and remove. (attachment, onRemove)
+- GlassReasoningGroup: unfoldable reasoning steps with nested tool calls and durations. (steps, title, duration, status, defaultOpen, open, onOpenChange)
+- GlassApprovalCard: human in the loop gate, approve, edit, and reject, resolved state kept on record. (title, summary, detail, status, onApprove, onEdit, onReject, approveLabel, editLabel, rejectLabel, disabled)
+- GlassElicitationForm: mid thread questions, text, select, and checkbox fields with required validation. (fields, title, description, submitLabel, cancelLabel, onSubmit, onCancel, disabled)
+- GlassBranchPicker: step through answer variants with position readout. (index, count, onChange, label, disabled)
+
+### Accessible charts (7)
+
+- GlassChartA11y: chart wrapper with chart and data table toggle plus plain language summary. (label, children, data, columns, rows, summary, formatValue, defaultView, summaryVisuallyHidden)
+- GlassChartDataTable: data table twin for a chart, from points or explicit columns and rows. (label, data, columns, rows, formatValue)
+- GlassChartCrosshair: line or bar chart with snap crosshair readout, pointer and keyboard travel, optional data table. (data, variant, label, formatValue, tone, initialIndex, onActiveChange, showDataTable)
+- GlassHeatmap: row and column heatmap with optional values and data table. (rows, columns, label, formatValue, min, max, tone, showValues, showDataTable)
+- GlassRadarChart: multi series radar over named axes, optional data table. (axes, series, label, max, formatValue, showDataTable)
+- GlassLiveLine: streaming line fed by new points, pause control, optional data table. (points, label, formatValue, maxPoints, tone, paused, onPausedChange, showDataTable)
+- GlassGauge: gauge with threshold zones, ticks, and optional data table. (value, min, max, label, unit, formatValue, thresholds, ticks, tone, showDataTable)
+
+### Form depth (5)
+
+- GlassField: label, hint, and error, warning, and success wrapper around any control, render prop wires id and describedBy. (label, htmlFor, hint, error, success, warning, required, id, children)
+- GlassNumberField: number field with steppers, clamping, formatting, prefix, and suffix. (value, defaultValue, onChange, min, max, step, label, hint, error, success, warning, required, placeholder, prefix, suffix, disabled, format)
+- GlassOtpField: one time code field with completion callback, paste, and optional masking. (length, value, onChange, onComplete, label, hint, error, success, numeric, masked, disabled, autoFocus)
+- GlassMeter: zoned meter for strength, capacity, and quota style values. (value, min, max, label, zones, formatValue, showValue)
+- GlassToolbar: grouped toolbar actions with roving tabindex and wrap, scroll, or menu overflow. (groups, items, label, overflow, maxVisible)
+
+### Play set (5)
+
+- GlassGravityTags: draggable glass pills with lightweight gravity physics, throw, bounce, settle, keyboard nudge, reduced motion wrapped layout. (items, label, height, gravity, restitution, onSelect)
+- GlassNumberTicker: odometer digit columns rolling to a formatted value. (value, prefix, suffix, decimals, animateOnMount, label)
+- GlassStackingCards: scroll driven card stack inside its own scroll container, reduced motion plain list. (items, children, label, height, peek)
+- GlassElasticLine: pluckable divider, pointer drag bends the line, spring return, keyboard pluck, reduced motion static. (label, interactive, height)
+- GlassLetterSwap: letter roll on hover and focus, touch safe, accessible text preserved. (text)
+
+### Hooks added in 0.5.0 (not counted in the 125)
+
+- useGlassAnalyser: live audio levels from a stream or media element for voice surfaces. (stream, audioElement, active, fftSize, buckets)
+- useGlassAttachments: attachment state with drag, drop, paste, size and type guards. (maxFiles, maxSize, accept, initial, onChange, onReject)
+- useGlassSlashCommands: slash menu state, filtering, and keyboard handling for a composer. (onSelect)
+- useGlassChartCrosshair: active point state and handlers for a custom crosshair chart. (initialIndex, onActiveChange)
+
+## Links
+
+- Repository: https://github.com/sriramr-repo/glassri-ui
+- Package: glassri-ui on npm
+- Agent skill: docs/agent-skill.md in this repository
+- Demo: run `npm install` then `npm run dev` in the repository

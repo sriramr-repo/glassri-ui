@@ -1,0 +1,323 @@
+/* Glassri UI 0.5.0 Wave F play styles.
+   Matte Liquid Glass, champagne accents, reading first.
+   Coordinator merges this file into src/glassri.css. Token names
+   match the main stylesheet, with literal fallbacks so the play
+   set also works when loaded on its own. */
+
+/* GlassGravityTags */
+.glassri-gravity-tags {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glassri-border-soft, rgba(255, 255, 255, 0.13));
+  border-radius: var(--glassri-radius, 22px);
+  background: var(--glassri-surface-soft, linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04)));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+  -webkit-backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+}
+.glassri-gravity-tags--static {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--glassri-gap-cards, 12px);
+  align-content: flex-start;
+  padding: var(--glassri-pad-card, 20);
+  overflow: visible;
+}
+.glassri-gravity-tags__pill {
+  appearance: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--glassri-ivory, #f6f1e7);
+  height: var(--glassri-control-sm, 32px);
+  padding: 0 var(--glassri-pad-control-x, 16px);
+  border-radius: var(--glassri-radius-pill, 999px);
+  border: 1px solid var(--glassri-border, rgba(255, 255, 255, 0.22));
+  background: var(--glassri-surface-strong, linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09)));
+  box-shadow: var(--glassri-shadow-sm, 0 10px 28px rgba(0, 0, 0, 0.32)), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+  -webkit-backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  white-space: nowrap;
+  transition: border-color 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1)), filter 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.glassri-gravity-tags__pill--physics {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  will-change: transform;
+}
+.glassri-gravity-tags[data-ready] .glassri-gravity-tags__pill--physics {
+  opacity: 1;
+}
+.glassri-gravity-tags__pill:hover {
+  filter: brightness(1.09);
+}
+.glassri-gravity-tags__pill:active {
+  cursor: grabbing;
+  filter: brightness(1.14);
+}
+.glassri-gravity-tags__pill:focus-visible {
+  outline: none;
+  box-shadow: var(--glassri-focus, 0 0 0 3px rgba(201, 168, 106, 0.55)), var(--glassri-shadow-sm, 0 10px 28px rgba(0, 0, 0, 0.32));
+}
+.glassri-gravity-tags__pill[data-tone="champagne"] { border-color: rgba(201, 168, 106, 0.55); }
+.glassri-gravity-tags__pill[data-tone="emerald"] { border-color: rgba(47, 191, 155, 0.55); }
+.glassri-gravity-tags__pill[data-tone="sapphire"] { border-color: rgba(110, 168, 255, 0.55); }
+.glassri-gravity-tags__pill[data-tone="amethyst"] { border-color: rgba(177, 140, 255, 0.55); }
+.glassri-gravity-tags__pill[data-tone="rose"] { border-color: rgba(255, 143, 171, 0.55); }
+.glassri-gravity-tags__pill[data-tone="neutral"] { border-color: var(--glassri-border, rgba(255, 255, 255, 0.22)); }
+
+/* GlassNumberTicker */
+.glassri-ticker {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: inherit;
+}
+.glassri-ticker__digits {
+  display: inline-flex;
+  align-items: baseline;
+}
+.glassri-ticker__column {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+.glassri-ticker__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.85s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: transform;
+}
+.glassri-ticker__digit {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.glassri-ticker__glyph,
+.glassri-ticker__affix {
+  display: inline-block;
+  line-height: 1;
+}
+.glassri-ticker__affix {
+  color: var(--glassri-champagne, #c9a86a);
+  font-weight: 600;
+}
+
+/* GlassStackingCards */
+.glassri-stack-cards {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px 0;
+  border: 1px solid var(--glassri-border-soft, rgba(255, 255, 255, 0.13));
+  border-radius: var(--glassri-radius, 22px);
+  background: var(--glassri-surface-soft, linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04)));
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 168, 106, 0.45) transparent;
+}
+.glassri-stack-cards:focus-visible {
+  outline: none;
+  box-shadow: var(--glassri-focus, 0 0 0 3px rgba(201, 168, 106, 0.55));
+}
+.glassri-stack-cards--static {
+  overflow: visible;
+  padding: 0;
+  border: none;
+  background: none;
+  display: grid;
+  gap: 16px;
+}
+.glassri-stack-cards__card {
+  border: 1px solid var(--glassri-border, rgba(255, 255, 255, 0.22));
+  border-radius: var(--glassri-radius, 22px);
+  background: var(--glassri-surface-strong, linear-gradient(160deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09)));
+  box-shadow: var(--glassri-shadow, 0 24px 60px rgba(0, 0, 0, 0.42)), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+  -webkit-backdrop-filter: var(--glassri-blur, blur(18px) saturate(145%));
+  padding: var(--glassri-pad-card, 20);
+  color: var(--glassri-ivory, #f6f1e7);
+}
+.glassri-stack-cards__card--sticky {
+  position: sticky;
+  margin-bottom: 20px;
+  min-height: 190px;
+  transform-origin: center top;
+  will-change: transform, filter;
+}
+.glassri-stack-cards__title {
+  font-family: var(--glassri-font-display, "Iowan Old Style", Palatino, Georgia, serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 8px;
+}
+.glassri-stack-cards__body {
+  color: var(--glassri-ivory-dim, rgba(246, 241, 231, 0.72));
+  line-height: 1.55;
+}
+.glassri-stack-cards__tail {
+  height: 42%;
+}
+
+/* GlassElasticLine */
+.glassri-elastic-line {
+  position: relative;
+  width: 100%;
+  border-radius: var(--glassri-radius-sm, 12px);
+}
+.glassri-elastic-line[data-interactive] {
+  cursor: grab;
+  touch-action: none;
+}
+.glassri-elastic-line[data-dragging] {
+  cursor: grabbing;
+}
+.glassri-elastic-line:focus-visible {
+  outline: none;
+  box-shadow: var(--glassri-focus, 0 0 0 3px rgba(201, 168, 106, 0.55));
+}
+.glassri-elastic-line__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.glassri-elastic-line__path {
+  fill: none;
+  stroke: var(--glassri-champagne, #c9a86a);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.glassri-elastic-line__glow {
+  fill: none;
+  stroke: rgba(201, 168, 106, 0.28);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.glassri-elastic-line__knob {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 30%, var(--glassri-champagne-bright, #e6c98c), var(--glassri-champagne, #c9a86a));
+  border: 1px solid rgba(255, 240, 210, 0.7);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.25s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  pointer-events: none;
+}
+.glassri-elastic-line[data-interactive]:hover .glassri-elastic-line__knob,
+.glassri-elastic-line[data-dragging] .glassri-elastic-line__knob,
+.glassri-elastic-line:focus-visible .glassri-elastic-line__knob {
+  opacity: 1;
+}
+
+/* GlassLetterSwap */
+.glassri-letter-swap {
+  display: inline-block;
+  line-height: 1.15;
+}
+.glassri-letter-swap__visual {
+  display: inline-flex;
+}
+.glassri-letter-swap__column {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  vertical-align: top;
+}
+.glassri-letter-swap__strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.42s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  will-change: transform;
+}
+.glassri-letter-swap__letter {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15;
+}
+.glassri-letter-swap__letter--echo {
+  color: var(--glassri-champagne-bright, #e6c98c);
+}
+@media (hover: hover) and (pointer: fine) {
+  .glassri-letter-swap:hover .glassri-letter-swap__strip,
+  a:hover .glassri-letter-swap__strip,
+  button:hover .glassri-letter-swap__strip {
+    transform: translateY(-1.15em);
+  }
+}
+a:focus-visible .glassri-letter-swap__strip,
+button:focus-visible .glassri-letter-swap__strip,
+.glassri-letter-swap:focus-visible .glassri-letter-swap__strip {
+  transform: translateY(-1.15em);
+}
+
+/* Accessibility tiers */
+@media (prefers-reduced-motion: reduce) {
+  .glassri-ticker__strip,
+  .glassri-letter-swap__strip,
+  .glassri-gravity-tags__pill,
+  .glassri-elastic-line__knob {
+    transition: none;
+  }
+  .glassri-letter-swap:hover .glassri-letter-swap__strip,
+  a:hover .glassri-letter-swap__strip,
+  button:hover .glassri-letter-swap__strip,
+  a:focus-visible .glassri-letter-swap__strip,
+  button:focus-visible .glassri-letter-swap__strip {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glassri-gravity-tags,
+  .glassri-gravity-tags__pill,
+  .glassri-stack-cards,
+  .glassri-stack-cards__card {
+    background: var(--glassri-solid-surface, #171c26);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .glassri-gravity-tags,
+  .glassri-gravity-tags__pill,
+  .glassri-stack-cards,
+  .glassri-stack-cards__card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    forced-color-adjust: none;
+  }
+  .glassri-elastic-line__path {
+    stroke: CanvasText;
+  }
+  .glassri-elastic-line__glow {
+    stroke: transparent;
+  }
+  .glassri-elastic-line__knob {
+    background: CanvasText;
+    border-color: CanvasText;
+  }
+  .glassri-ticker__affix,
+  .glassri-letter-swap__letter--echo {
+    color: CanvasText;
+  }
+}
