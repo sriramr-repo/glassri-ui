@@ -1,8 +1,8 @@
 # Glassri UI
 
-> Glassri UI is a luxury glass component pack for React. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, voice, gamification, maps, gantt, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second. Original implementation, MIT license, built by Sri.
+> Glassri UI is a luxury glass component pack for React. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, auth login pages, voice, gamification, maps, gantt, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second. Original implementation, MIT license, built by Sri.
 
-Machine readable component index for coding agents. Current release: 0.5.0 with 125 components. The 0.5.0 families are indexed in their own section near the end of this file, grouped by family in the same one line format.
+Machine readable component index for coding agents. Current release: 0.6.0 with 133 components. The 0.5.0 families and the 0.6.0 auth set are indexed in their own sections near the end of this file, grouped by family in the same one line format.
 
 ## Install
 
@@ -10,7 +10,7 @@ Machine readable component index for coding agents. Current release: 0.5.0 with 
 npm install glassri-ui
 ```
 
-Or copy the `src/` files (`components.tsx`, `liquid.tsx`, `micro.tsx`, `surfaces.tsx`, `families.tsx`, `depth.tsx`, `play.tsx`) and `src/glassri.css` straight into your project. The source is yours either way.
+Or copy the `src/` files (`components.tsx`, `liquid.tsx`, `micro.tsx`, `surfaces.tsx`, `families.tsx`, `depth.tsx`, `play.tsx`, `auth.tsx`) and `src/glassri.css` straight into your project. The source is yours either way.
 
 Requirements: React 18 or newer, React DOM 18 or newer. Works with Next.js, Vite, and any React setup. No Tailwind required. Zero runtime dependencies.
 
@@ -52,7 +52,7 @@ Rules that always apply:
 - Accessibility built in: labels, roles, visible two-tone focus rings, full keyboard support, `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, and `forced-colors` tiers, plus a manual solid surfaces toggle. Keep labels meaningful when you compose; never strip aria props a component accepts.
 - Zero runtime dependencies. React and React DOM are peer dependencies only.
 
-## Component index: 125 components in 0.5.0
+## Component index: 133 components in 0.6.0
 
 Format: Name: purpose. Key props in parentheses. Required props have no question mark in the source types.
 
@@ -172,7 +172,7 @@ Format: Name: purpose. Key props in parentheses. Required props have no question
 - GlassQuickActions: quick action button row. (actions, label)
 - GlassAppearanceSwitcher: appearance picker, named looks including Clear Crystal and Frost Veil, regular and clear materials, palette, solid surfaces toggle, frost and roundness with live preview. (looks, palettes, value, onChange)
 
-### Hooks (5, not counted in the 125)
+### Hooks (5, not counted in the 133)
 
 - useAdaptiveGlass: solves tint and ink for a backdrop luminance target. (options)
 - useGlassTier: reports the active refraction tier. (override)
@@ -268,12 +268,34 @@ The families below landed in 0.5.0, bringing the total to 125. Same one line for
 - GlassElasticLine: pluckable divider, pointer drag bends the line, spring return, keyboard pluck, reduced motion static. (label, interactive, height)
 - GlassLetterSwap: letter roll on hover and focus, touch safe, accessible text preserved. (text)
 
-### Hooks added in 0.5.0 (not counted in the 125)
+### Hooks added in 0.5.0 (not counted in the 133)
 
 - useGlassAnalyser: live audio levels from a stream or media element for voice surfaces. (stream, audioElement, active, fftSize, buckets)
 - useGlassAttachments: attachment state with drag, drop, paste, size and type guards. (maxFiles, maxSize, accept, initial, onChange, onReject)
 - useGlassSlashCommands: slash menu state, filtering, and keyboard handling for a composer. (onSelect)
 - useGlassChartCrosshair: active point state and handlers for a custom crosshair chart. (initialIndex, onActiveChange)
+
+
+## 0.6.0 additions: 8 auth components
+
+Login pages built the real way: gradient wave header over a curved glass sheet, social provider tiles, and a delegate object owning every auth call. Modes morph in place across login, signup, forgot, verify, and success.
+
+### Auth set (8)
+
+- GlassLoginCard: complete login page flow with inline validation, error shake, loading submit, social tiles, height morph between modes. (delegate, brand, variant, providers, initialMode, copy, onAuthenticated)
+- GlassAuthShell: page frame in wave, split, and centered variants. (variant, brand, title, subtitle, aside, children)
+- GlassAuthWave: layered gradient wave header with brand, title, subtitle. (brand, title, subtitle)
+- GlassSocialButton: provider tile or wide button for google, apple, facebook, discord, tiktok, github, x. (provider, layout, loading, disabled, onClick)
+- GlassPasswordField: password input with show and hide toggle and optional strength meter. (label, value, onChange, placeholder, error, hint, strength, autoComplete, disabled)
+- GlassAuthTabs: sliding login and signup mode switch. (value, onChange, loginLabel, signupLabel)
+- GlassAuthDivider: or continue with divider. (label)
+- GlassAuthSuccess: drawn check success state with action. (title, message, actionLabel, onAction)
+
+### Auth delegate (not counted in the 133)
+
+- GlassAuthDelegate: interface with logIn, signUp, continueWithSocialProvider, sendResetCode, verifyResetCode. Each resolves null on success or an error message string shown inline.
+- createGlassDemoAuthDelegate: working in memory delegate for prototypes. (latency, code)
+- glassPasswordStrength: score 0 to 4 plus label for a password string.
 
 ## Links
 

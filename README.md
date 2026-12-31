@@ -2,7 +2,7 @@
 
 Glass, cut like a jewel.
 
-Glassri UI is a luxury glass component pack for React, version 0.5.0. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, voice, gamification, maps, gantt timelines, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second.
+Glassri UI is a luxury glass component pack for React, version 0.6.0. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, auth login pages, voice, gamification, maps, gantt timelines, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second.
 
 ## Install
 
@@ -10,7 +10,7 @@ Glassri UI is a luxury glass component pack for React, version 0.5.0. Matte Liqu
 npm install glassri-ui
 ```
 
-Or copy the `src/` files (`components.tsx`, `liquid.tsx`, `micro.tsx`, `surfaces.tsx`, `families.tsx`, `depth.tsx`, `play.tsx`) and `src/glassri.css` straight into your project. The source is yours either way.
+Or copy the `src/` files (`components.tsx`, `liquid.tsx`, `micro.tsx`, `surfaces.tsx`, `families.tsx`, `depth.tsx`, `play.tsx`, `auth.tsx`) and `src/glassri.css` straight into your project. The source is yours either way.
 
 ## Use
 
@@ -34,7 +34,7 @@ Wrap your app, or any subtree, in the `glassri` class so the design tokens and f
 
 ## Components
 
-125 components across seven TypeScript files, styled by one stylesheet.
+133 components across eight TypeScript files, styled by one stylesheet.
 
 **Surfaces and actions**
 GlassCard, GlassButton (gold, emerald, ghost, danger, loading), GlassIconButton, GlassBadge, GlassAvatar, GlassDivider, GlassEmptyState, GlassSkeleton
@@ -90,11 +90,28 @@ GlassField (label, hint, and error, warning, and success states wrapping any exi
 **Play (0.5)**
 GlassGravityTags (draggable pills with lightweight gravity, throw, bounce, settle), GlassNumberTicker (odometer digit columns), GlassStackingCards (scroll driven card stack), GlassElasticLine (pluckable divider with spring return), GlassLetterSwap (letter roll on hover and focus, accessible text preserved)
 
+**Auth (0.6)**
+GlassLoginCard (complete login page flow: login, signup, forgot, verify, success modes morphing in place, inline validation, error shake, loading submit, social tiles), GlassAuthShell (wave, split, and centered page frames), GlassAuthWave (layered gradient wave header), GlassSocialButton (Google, Apple, Facebook, Discord, TikTok, GitHub, and X tiles or wide buttons), GlassPasswordField (show and hide toggle, strength meter), GlassAuthTabs (sliding login and signup switch), GlassAuthDivider, GlassAuthSuccess (drawn check celebration). Auth logic sits behind a delegate: implement `GlassAuthDelegate` with `logIn`, `signUp`, `continueWithSocialProvider`, `sendResetCode`, and `verifyResetCode`, each resolving null on success or an error message to show inline. `createGlassDemoAuthDelegate` ships a working in memory version for prototypes.
+
+```tsx
+import { GlassLoginCard, createGlassDemoAuthDelegate } from "glassri-ui";
+
+const delegate = createGlassDemoAuthDelegate();
+
+export function LoginPage() {
+  return (
+    <div className="glassri">
+      <GlassLoginCard delegate={delegate} brand="◆ Glassri" onAuthenticated={() => {}} />
+    </div>
+  );
+}
+```
+
 ## Recipes
 
 Recipes are compositions of existing components, framed in the demo Play tab. They add zero components to the count.
 
-**Auth form**: GlassCard, GlassInput, GlassCheckbox, GlassButton, GlassDivider, GlassAlert, with GlassOTP or GlassOtpField for the verification step.
+**Auth form**: GlassLoginCard with a GlassAuthDelegate covers the whole flow. Compose manually with GlassAuthShell, GlassAuthTabs, GlassInput, GlassPasswordField, GlassSocialButton, and GlassOtpField for custom steps.
 
 ```tsx
 <GlassCard>
@@ -124,7 +141,7 @@ Recipes are compositions of existing components, framed in the demo Play tab. Th
 <GlassSegmentedControl label="Billing period" value={billing} onChange={setBilling}
   options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} />
 <GlassPricingCard name="Atelier" price={billing === "monthly" ? "$49" : "$470"}
-  features={["All 125 components", "Voice, maps, gantt, AI depth"]} featured badge="Most loved" />
+  features={["All 133 components", "Voice, maps, gantt, AI depth"]} featured badge="Most loved" />
 ```
 
 **CRM header**: GlassSearchMorph, GlassQuickActions, GlassAvatar, GlassBadge, GlassMorphMenu, with GlassFilterBar under it for the full workspace.
@@ -144,14 +161,14 @@ Recipes are compositions of existing components, framed in the demo Play tab. Th
 ```tsx
 <GlassAgentStatus name="Research agent" status="working" detail="Reading the audit" progress={72} />
 <GlassChatBubble role="assistant" name="Pavlova">The 0.5 set is wired.</GlassChatBubble>
-<GlassToolCallCard name="search_components" status="done" output="125 matches" />
+<GlassToolCallCard name="search_components" status="done" output="133 matches" />
 <GlassComposer value={prompt} onChange={setPrompt} onSubmit={send}
   suggestions={["Summarize the 0.5 release"]} slashCommands={commands} />
 ```
 
 ## For coding agents
 
-`llms.txt` at the repository root is the machine readable index of all 125 components with key props. `docs/agent-skill.md` is the agent skill: when to reach for each set, import patterns, theming tokens, and accessibility requirements. Point your coding agent at both before it writes Glassri code.
+`llms.txt` at the repository root is the machine readable index of all 133 components with key props. `docs/agent-skill.md` is the agent skill: when to reach for each set, import patterns, theming tokens, and accessibility requirements. Point your coding agent at both before it writes Glassri code.
 
 ## Design rules
 

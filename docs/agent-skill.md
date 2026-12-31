@@ -1,6 +1,6 @@
 # Glassri UI agent skill
 
-Skill for coding agents building interfaces with Glassri UI, version 0.5.0, 125 components. Read this before writing Glassri code. The full component index lives in `llms.txt` at the repository root.
+Skill for coding agents building interfaces with Glassri UI, version 0.6.0, 133 components. Read this before writing Glassri code. The full component index lives in `llms.txt` at the repository root.
 
 ## When to use Glassri
 

@@ -127,6 +127,10 @@ import {
   GlassVoiceButton,
   GlassVoiceOrb,
   GlassWaveform,
+  GlassLoginCard,
+  GlassPasswordField,
+  GlassSocialButton,
+  createGlassDemoAuthDelegate,
   glassFieldStateClass,
   GLASSRI_GEM_THEMES,
 } from "../src";
@@ -144,9 +148,10 @@ const TAB_ACCENTS: Record<string, string> = {
   crm: "linear-gradient(160deg, rgba(255,183,94,0.85), rgba(198,110,36,0.85))",
   liquid: "linear-gradient(160deg, rgba(94,234,212,0.85), rgba(124,92,255,0.85))",
   play: "linear-gradient(160deg, rgba(240,171,252,0.88), rgba(192,38,211,0.85))",
+  auth: "linear-gradient(160deg, rgba(99,102,241,0.88), rgba(168,85,247,0.85))",
 };
 
-const TAB_ORDER = ["overview", "controls", "navigation", "data", "studio", "ai", "liquid", "crm", "play"];
+const TAB_ORDER = ["overview", "controls", "navigation", "data", "studio", "ai", "liquid", "crm", "play", "auth"];
 
 const CRM_STAGES = [
   { id: "qualification", label: "Qualification", tone: "sapphire" as const },
@@ -810,8 +815,8 @@ function RecipesSection() {
             <GlassSegmentedControl label="Billing period" value={billing} onChange={setBilling} options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} />
           </div>
           <div className="grid grid--pricing" style={{ paddingTop: 0 }}>
-            <GlassPricingCard name="Salon" price="$0" description="For personal projects." features={["All 125 components", "MIT license"]} ctaLabel="Start free" />
-            <GlassPricingCard name="Atelier" price={price} period={billing === "monthly" ? "/month" : "/year"} description="For client work." features={["All 125 components", "Voice, maps, gantt, AI depth", "Priority updates"]} ctaLabel="Choose Atelier" featured badge="Most loved" />
+            <GlassPricingCard name="Salon" price="$0" description="For personal projects." features={["All 133 components", "MIT license"]} ctaLabel="Start free" />
+            <GlassPricingCard name="Atelier" price={price} period={billing === "monthly" ? "/month" : "/year"} description="For client work." features={["All 133 components", "Voice, maps, gantt, AI depth", "Priority updates"]} ctaLabel="Choose Atelier" featured badge="Most loved" />
             <GlassPricingCard name="Vault" price={billing === "monthly" ? "$149" : "$1,430"} period={billing === "monthly" ? "/month" : "/year"} description="For teams." features={["Everything in Atelier", "Team seats"]} ctaLabel="Choose Vault" />
           </div>
           <GlassAccordion items={[{ title: "Can I switch billing periods?", content: "Yes. The segmented control above reprices the block in place, the same pattern a real checkout would use." }]} />
@@ -843,7 +848,7 @@ function RecipesSection() {
           <div className="stack" style={{ gap: 12 }}>
             <GlassAgentStatus name="Research agent" status="working" detail="Reading the component audit" progress={72} />
             <GlassChatBubble role="assistant" name="Pavlova">The 0.5 set is wired: voice, gamification, maps, gantt, AI depth, charts, forms, and play.</GlassChatBubble>
-            <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 125" output="125 matches, all matte, all accessible" duration="0.8s" />
+            <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 133" output="133 matches, all matte, all accessible" duration="0.8s" />
             <div className="row">
               <GlassCitationChip index={1} label="llms.txt index" href="#play" />
               <GlassCitationChip index={2} label="Agent skill" href="#play" />
@@ -856,13 +861,77 @@ function RecipesSection() {
   );
 }
 
+
+function AuthTab({ direction }: { direction: string }) {
+  const [notice, setNotice] = useState("Demo delegate wired. Any email works, password needs eight characters, reset code is 123456.");
+  const [standalonePassword, setStandalonePassword] = useState("");
+  const delegate = useMemo(() => createGlassDemoAuthDelegate({ latency: 700, code: "123456" }), []);
+  return (
+    <section className={`section stack section--from-${direction}`} id="auth" style={{ gap: 32 }}>
+      <GlassAlert
+        tone="info"
+        title="The 0.6 auth set"
+        description="Eight new components: wave header, auth shell, login card, social buttons, password field, auth tabs, divider, and success state. One hundred thirty-three in all, zero runtime dependencies."
+      />
+      <div className="stack">
+        <SectionHead title="Login, the reel pattern" sub="Gradient waves over a curved glass sheet, underline fields, social tiles, and modes that morph in place. Try sign up, forgot password, and the verification code." badge="8 components" />
+        <p className="card-sub" role="status" style={{ margin: 0 }}>{notice}</p>
+        <div style={{ maxWidth: 440, marginInline: "auto", width: "100%" }}>
+          <GlassLoginCard
+            delegate={delegate}
+            brand="◆ Glassri"
+            onAuthenticated={(mode) => setNotice(`Authenticated through ${mode}. The delegate resolved, the card celebrated.`)}
+          />
+        </div>
+      </div>
+      <div className="stack">
+        <SectionHead title="Split shell" sub="The story panel beside the form on desktop, stacked on mobile. Same card, same delegate, wider stage." badge="Split variant" />
+        <GlassLoginCard
+          delegate={delegate}
+          variant="split"
+          brand="◆ Glassri"
+          providers={["google", "apple", "github"]}
+          onAuthenticated={(mode) => setNotice(`Split shell authenticated through ${mode}.`)}
+        />
+      </div>
+      <div className="grid grid--two">
+        <GlassCard>
+          <h2 className="card-title">Password field, standalone</h2>
+          <p className="card-sub">Show and hide toggle, strength meter with four bars, error and hint wiring included.</p>
+          <GlassPasswordField
+            label="New password"
+            value={standalonePassword}
+            onChange={setStandalonePassword}
+            strength
+            autoComplete="new-password"
+            hint="Twelve characters with mixed case, a digit, and a symbol earns Excellent."
+          />
+        </GlassCard>
+        <GlassCard>
+          <h2 className="card-title">Social buttons, wide</h2>
+          <p className="card-sub">Tile layout for the card row, wide layout for a dedicated provider step.</p>
+          <div className="stack">
+            <GlassSocialButton provider="google" layout="wide" onClick={() => setNotice("Google picked. The delegate would open the provider flow here.")} />
+            <GlassSocialButton provider="apple" layout="wide" onClick={() => setNotice("Apple picked. The delegate would open the provider flow here.")} />
+            <GlassSocialButton provider="github" layout="wide" onClick={() => setNotice("GitHub picked. The delegate would open the provider flow here.")} />
+          </div>
+        </GlassCard>
+      </div>
+      <div className="stack">
+        <SectionHead title="Centered shell" sub="The card floats over the ambient backdrop when the page itself carries the story." badge="Centered variant" />
+        <GlassLoginCard delegate={delegate} variant="centered" providers={["google", "apple"]} />
+      </div>
+    </section>
+  );
+}
+
 function PlayTab({ direction }: { direction: string }) {
   return (
     <section className={`section stack section--from-${direction}`} id="play" style={{ gap: 32 }}>
       <GlassAlert
         tone="info"
         title="The 0.5 families"
-        description="Thirty-nine new components: voice, gamification, map chrome, gantt, AI thread depth, accessible charts, form depth, and play. One hundred twenty-five in all, zero runtime dependencies."
+        description="Thirty-nine new components: voice, gamification, map chrome, gantt, AI thread depth, accessible charts, form depth, and play. One hundred thirty-three in all, zero runtime dependencies."
       />
       <VoiceSection />
       <GamificationSection />
@@ -889,7 +958,7 @@ function AiDepthSection() {
   const branches = [
     "Short version: matte glass gives hierarchy back, the reading layer stays calm, and champagne marks the one action that matters.",
     "Story version: flat interfaces shout at one volume. Glassri lowers the chrome, lifts the content, and lets light do the pointing.",
-    "Numbers version: 125 components, nine tabs in this demo, zero runtime dependencies, one stylesheet.",
+    "Numbers version: 133 components, ten tabs in this demo, zero runtime dependencies, one stylesheet.",
   ];
   return (
     <div className="stack">
@@ -900,8 +969,8 @@ function AiDepthSection() {
         status="done"
         defaultOpen
         steps={[
-          { id: "r1", title: "Read the release notes", detail: "Waves D, E, and F: families, depth, and play.", status: "done", duration: "3s", toolCalls: [{ name: "read_index", status: "done", input: "llms.txt", output: "125 components indexed", duration: "0.6s" }] },
-          { id: "r2", title: "Checked every new component renders", detail: "Voice, gamification, maps, gantt, charts, forms, play.", status: "done", duration: "6s", toolCalls: [{ name: "render_tabs", status: "done", input: "tabs: 9", output: "No console errors", duration: "2.1s" }] },
+          { id: "r1", title: "Read the release notes", detail: "Waves D, E, and F: families, depth, and play.", status: "done", duration: "3s", toolCalls: [{ name: "read_index", status: "done", input: "llms.txt", output: "133 components indexed", duration: "0.6s" }] },
+          { id: "r2", title: "Checked every new component renders", detail: "Voice, gamification, maps, gantt, charts, forms, play.", status: "done", duration: "6s", toolCalls: [{ name: "render_tabs", status: "done", input: "tabs: 10", output: "No console errors", duration: "2.1s" }] },
           { id: "r3", title: "Drafted the launch note", detail: "Reading first, glass second, champagne where it matters.", status: "done", duration: "3s" },
         ]}
       />
@@ -1038,7 +1107,7 @@ function App() {
   const [city, setCity] = useState("");
   const [step, setStep] = useState(1);
   const [date, setDate] = useState<Date | null>(new Date(2026, 11, 29));
-  const [prompt, setPrompt] = useState("Draft a launch note for Glassri UI 0.5");
+  const [prompt, setPrompt] = useState("Draft a launch note for Glassri UI 0.6");
   const [model, setModel] = useState("Glassri One");
   const [deals, setDeals] = useState<GlassDeal[]>(INITIAL_DEALS);
   const [crmTasks, setCrmTasks] = useState<GlassTask[]>(INITIAL_TASKS);
@@ -1116,6 +1185,7 @@ function App() {
             { label: "Liquid", href: "#liquid", current: tab === "liquid" },
             { label: "CRM", href: "#crm", current: tab === "crm" },
             { label: "Play", href: "#play", current: tab === "play" },
+            { label: "Auth", href: "#auth", current: tab === "auth" },
           ]}
           actions={
             <>
@@ -1130,7 +1200,7 @@ function App() {
         />
 
         <header className="hero">
-          <GlassBadge tone="emerald">Version 0.5 · MIT License</GlassBadge>
+          <GlassBadge tone="emerald">Version 0.6 · MIT License</GlassBadge>
           <h1>
             Glass, cut like <em>a jewel.</em>
           </h1>
@@ -1148,7 +1218,7 @@ function App() {
             </GlassButton>
           </div>
           <div className="hero__meta">
-            <GlassBadge>125 components</GlassBadge>
+            <GlassBadge>133 components</GlassBadge>
             <GlassBadge tone="sapphire">React 18+</GlassBadge>
             <GlassBadge tone="amethyst">TypeScript</GlassBadge>
             <GlassBadge tone="rose">Reduced motion ready</GlassBadge>
@@ -1170,6 +1240,7 @@ function App() {
               { value: "liquid", label: "Liquid", accent: TAB_ACCENTS.liquid },
               { value: "crm", label: "CRM", accent: TAB_ACCENTS.crm },
               { value: "play", label: "Play", accent: TAB_ACCENTS.play },
+              { value: "auth", label: "Auth", accent: TAB_ACCENTS.auth },
             ]}
           />
         </div>
@@ -1362,7 +1433,7 @@ function App() {
                 {
                   title: "What ships in the pack?",
                   content:
-                    "125 React components in TypeScript, one stylesheet of design tokens, and this demo. Copy the source into your project or install the package and import what you need.",
+                    "133 React components in TypeScript, one stylesheet of design tokens, and this demo. Copy the source into your project or install the package and import what you need.",
                 },
                 {
                   title: "Does it need Tailwind?",
@@ -1490,14 +1561,14 @@ function App() {
                 name="Salon"
                 price="$0"
                 description="For personal projects and first pieces."
-                features={["All 125 components", "MIT license", "Light and dark themes"]}
+                features={["All 133 components", "MIT license", "Light and dark themes"]}
                 ctaLabel="Start free"
               />
               <GlassPricingCard
                 name="Atelier"
                 price="$49"
                 description="For client work that needs the full house treatment."
-                features={["All 125 components", "AI and CRM sets", "Priority updates", "Client project rights"]}
+                features={["All 133 components", "AI and CRM sets", "Priority updates", "Client project rights"]}
                 ctaLabel="Choose Atelier"
                 featured
                 badge="Most loved"
@@ -1552,15 +1623,15 @@ function App() {
                   <div className="stack" style={{ gap: 12 }}>
                     <GlassAgentStatus name="Research agent" status="working" detail="Reading the component audit" progress={72} />
                     <GlassAgentStatus name="Design agent" status="thinking" detail="Balancing champagne against rose" />
-                    <GlassAgentStatus name="Build agent" status="done" detail="125 components compiled clean" progress={100} />
+                    <GlassAgentStatus name="Build agent" status="done" detail="133 components compiled clean" progress={100} />
                   </div>
                 </GlassCard>
                 <GlassCard>
                   <h2 className="card-title">Tool calls, shown honestly</h2>
                   <p className="card-sub">What ran, with what input, and what came back.</p>
                   <div className="stack" style={{ gap: 12 }}>
-                    <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 125" output="125 matches, all matte, all accessible" duration="0.8s" />
-                    <GlassToolCallCard name="render_screenshots" status="running" input="tabs: 9, widths: desktop, tablet, mobile" />
+                    <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 133" output="133 matches, all matte, all accessible" duration="0.8s" />
+                    <GlassToolCallCard name="render_screenshots" status="running" input="tabs: 10, widths: desktop, tablet, mobile" />
                   </div>
                   <div style={{ margin: "20px 0" }}>
                     <GlassDivider label="Sources" />
@@ -1584,7 +1655,7 @@ function App() {
                   <h2 className="card-title">Streaming, with a caret</h2>
                   <p className="card-sub">Text arrives like it is being cut live, then rests.</p>
                   <p style={{ margin: 0, fontSize: 16 }}>
-                    <GlassStreamingText text="Glassri UI 0.5 ships 125 components. Voice, gamification, maps, gantt, AI depth, accessible charts, form depth, and play join the Liquid material set, and every surface stays readable." />
+                    <GlassStreamingText text="Glassri UI 0.6 ships 133 components. Voice, gamification, maps, gantt, AI depth, accessible charts, form depth, and play join the Liquid material set, and every surface stays readable." />
                   </p>
                 </GlassCard>
               </div>
@@ -1820,7 +1891,7 @@ function App() {
                 agents={[
                   { id: "research", name: "Research agent", status: "working", detail: "Reading the audit", icon: "✦" },
                   { id: "design", name: "Design agent", status: "thinking", detail: "Balancing champagne", icon: "◆" },
-                  { id: "build", name: "Build agent", status: "done", detail: "125 components clean", icon: "◎" },
+                  { id: "build", name: "Build agent", status: "done", detail: "133 components clean", icon: "◎" },
                 ]}
                 automations={[
                   { id: "brief", name: "Morning brief", detail: "Weekdays at 6 AM", enabled: true },
@@ -2095,6 +2166,7 @@ function App() {
         )}
 
 {tab === "play" && <PlayTab direction={direction} />}
+        {tab === "auth" && <AuthTab direction={direction} />}
 
         <footer className="footer">
           Glassri UI · Built by Sri · MIT License

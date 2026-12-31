@@ -5,3 +5,4 @@ export * from "./surfaces";
 export * from "./families";
 export * from "./depth";
 export * from "./play";
+export * from "./auth";

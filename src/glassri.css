@@ -7278,3 +7278,441 @@ button:focus-visible .glassri-letter-swap__strip,
     color: CanvasText;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Auth set, 0.6.0. Login pages: wave header, curved sheet, social     */
+/* tiles, mode morph. Spacing tokens only: 4 8 12 16 20 32.            */
+/* ------------------------------------------------------------------ */
+
+.glassri-auth-wave {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--glassri-radius-card) var(--glassri-radius-card) 0 0;
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+}
+.glassri-auth-wave__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.glassri-auth-wave__band { will-change: transform; }
+.glassri-auth-wave__band--a { animation: glassri-wave-drift 14s ease-in-out infinite alternate; }
+.glassri-auth-wave__band--b { animation: glassri-wave-drift 18s ease-in-out infinite alternate-reverse; }
+.glassri-auth-wave__band--c { animation: glassri-wave-drift 22s ease-in-out infinite alternate; }
+@keyframes glassri-wave-drift {
+  from { transform: translateX(-14px); }
+  to { transform: translateX(14px); }
+}
+.glassri-auth-wave__copy {
+  padding: var(--glassri-space-5);
+  padding-bottom: calc(var(--glassri-space-6) + var(--glassri-space-5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--glassri-space-2);
+  width: 100%;
+}
+.glassri-auth-wave__brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: auto;
+  padding-bottom: var(--glassri-space-6);
+}
+.glassri-auth-wave__title {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(8, 10, 40, 0.45);
+}
+.glassri-auth-wave__subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.glassri-auth-shell {
+  border-radius: var(--glassri-radius-card);
+  overflow: hidden;
+  border: 1px solid var(--glassri-border-soft);
+  background: var(--glassri-surface-soft);
+  box-shadow: var(--glassri-shadow);
+  backdrop-filter: var(--glassri-blur);
+  -webkit-backdrop-filter: var(--glassri-blur);
+  width: 100%;
+}
+.glassri-auth-shell__sheet {
+  padding: var(--glassri-pad-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--glassri-space-4);
+}
+.glassri-auth-shell__sheet--curved {
+  margin-top: calc(-1 * var(--glassri-space-5));
+  position: relative;
+  border-radius: var(--glassri-space-6) var(--glassri-space-6) 0 0;
+  background: linear-gradient(170deg, rgba(18, 22, 31, 0.88), rgba(11, 14, 19, 0.94));
+  backdrop-filter: var(--glassri-blur);
+  -webkit-backdrop-filter: var(--glassri-blur);
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.glassri-auth-shell--split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.glassri-auth-shell--split .glassri-auth-wave {
+  border-radius: 0;
+  min-height: 100%;
+}
+.glassri-auth-shell__aside {
+  display: flex;
+  flex-direction: column;
+}
+.glassri-auth-shell__aside .glassri-auth-wave { flex: 1; }
+.glassri-auth-shell__aside-body {
+  padding: var(--glassri-pad-card);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--glassri-ivory-dim);
+}
+.glassri-auth-shell--centered {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.glassri-auth-shell__sheet--card { padding: var(--glassri-space-6); }
+.glassri-auth-shell__brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--glassri-ivory);
+}
+.glassri-auth-shell__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--glassri-ivory);
+}
+.glassri-auth-shell__subtitle {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--glassri-ivory-dim);
+}
+@media (max-width: 720px) {
+  .glassri-auth-shell--split { grid-template-columns: 1fr; }
+  .glassri-auth-shell--split .glassri-auth-wave { min-height: 200px; }
+  .glassri-auth-shell__sheet--card { padding: var(--glassri-pad-card); }
+}
+
+.glassri-auth-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: var(--glassri-space-1);
+  border-radius: var(--glassri-radius-pill);
+  border: 1px solid var(--glassri-border-soft);
+  background: var(--glassri-surface-soft);
+  backdrop-filter: var(--glassri-blur);
+  -webkit-backdrop-filter: var(--glassri-blur);
+}
+.glassri-auth-tabs__indicator {
+  position: absolute;
+  top: var(--glassri-space-1);
+  bottom: var(--glassri-space-1);
+  left: var(--glassri-space-1);
+  width: calc(50% - var(--glassri-space-1));
+  border-radius: var(--glassri-radius-pill);
+  background: linear-gradient(160deg, rgba(201, 168, 106, 0.85), rgba(140, 108, 58, 0.85));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.45s var(--glassri-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1));
+}
+.glassri-auth-tabs__indicator--right { transform: translateX(100%); }
+.glassri-auth-tabs__tab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  height: var(--glassri-control-sm);
+  border-radius: var(--glassri-radius-pill);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--glassri-ivory-dim);
+  cursor: pointer;
+  transition: color 0.3s var(--glassri-ease);
+}
+.glassri-auth-tabs__tab--active { color: #171207; }
+.glassri-auth-tabs__tab:focus-visible {
+  outline: none;
+  box-shadow: var(--glassri-focus);
+}
+
+.glassri-password__input { padding-right: calc(var(--glassri-space-6) + var(--glassri-space-3)); }
+.glassri-password__toggle {
+  position: absolute;
+  right: var(--glassri-space-2);
+  width: var(--glassri-control-sm);
+  height: var(--glassri-control-sm);
+  appearance: none;
+  border: 0;
+  border-radius: var(--glassri-radius-pill);
+  background: transparent;
+  color: var(--glassri-ivory-faint);
+  font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 0.25s var(--glassri-ease), background 0.25s var(--glassri-ease);
+}
+.glassri-password__toggle:hover { color: var(--glassri-ivory); background: var(--glassri-surface-soft); }
+.glassri-password__toggle:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
+.glassri-password__strength {
+  display: flex;
+  align-items: center;
+  gap: var(--glassri-space-3);
+}
+.glassri-password__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--glassri-space-1);
+  flex: 1;
+}
+.glassri-password__bar {
+  height: var(--glassri-space-1);
+  border-radius: var(--glassri-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.35s var(--glassri-ease);
+}
+.glassri-password__bar--on-1 { background: var(--glassri-danger); }
+.glassri-password__bar--on-2 { background: #ffb35e; }
+.glassri-password__bar--on-3 { background: var(--glassri-champagne); }
+.glassri-password__bar--on-4 { background: var(--glassri-emerald); }
+.glassri-password__strength-label {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--glassri-ivory-dim);
+  min-width: 64px;
+  text-align: right;
+}
+
+.glassri-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--glassri-space-3);
+}
+.glassri-auth-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glassri-border), transparent);
+}
+.glassri-auth-divider__label {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--glassri-ivory-faint);
+  white-space: nowrap;
+}
+
+.glassri-social-btn {
+  appearance: none;
+  border: 1px solid var(--glassri-border-soft);
+  background: var(--glassri-surface-soft);
+  color: var(--glassri-ivory);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--glassri-space-2);
+  backdrop-filter: var(--glassri-blur);
+  -webkit-backdrop-filter: var(--glassri-blur);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.3s var(--glassri-ease), background 0.3s var(--glassri-ease), border-color 0.3s var(--glassri-ease);
+}
+.glassri-social-btn--tile {
+  width: calc(var(--glassri-space-6) + var(--glassri-space-4));
+  height: calc(var(--glassri-space-6) + var(--glassri-space-4));
+  border-radius: var(--glassri-radius-nested);
+  flex: 1;
+  max-width: 72px;
+}
+.glassri-social-btn--wide {
+  width: 100%;
+  height: var(--glassri-control);
+  border-radius: var(--glassri-radius-pill);
+  padding: 0 var(--glassri-space-4);
+}
+.glassri-social-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--glassri-surface-strong);
+}
+.glassri-social-btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.glassri-social-btn:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
+.glassri-social-btn:disabled { opacity: 0.55; cursor: default; }
+
+.glassri-login-card__morph {
+  transition: height 0.5s var(--glassri-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
+  overflow: hidden;
+}
+.glassri-login-card__body { animation: glassri-auth-in 0.45s var(--glassri-ease) both; }
+@keyframes glassri-auth-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.glassri-login-card__body--shake { animation: glassri-auth-in 0.45s var(--glassri-ease) both, glassri-auth-shake 0.45s var(--glassri-ease) 0.05s; }
+@keyframes glassri-auth-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+.glassri-login-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glassri-space-4);
+}
+.glassri-login-card__forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(-1 * var(--glassri-space-2));
+}
+.glassri-login-card__link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--glassri-champagne-bright);
+  cursor: pointer;
+}
+.glassri-login-card__link:hover { text-decoration: underline; }
+.glassri-login-card__link:focus-visible { outline: none; box-shadow: var(--glassri-focus); border-radius: var(--glassri-space-1); }
+.glassri-login-card__submit { width: 100%; justify-content: center; }
+.glassri-login-card__social {
+  display: flex;
+  gap: var(--glassri-space-3);
+  justify-content: center;
+}
+.glassri-login-card__switch {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--glassri-ivory-dim);
+}
+.glassri-login-card__sent {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--glassri-ivory-dim);
+}
+.glassri-login-card__error {
+  margin: 0;
+  padding: var(--glassri-space-3) var(--glassri-space-4);
+  border-radius: var(--glassri-radius-nested);
+  border: 1px solid rgba(255, 122, 122, 0.45);
+  background: rgba(255, 122, 122, 0.1);
+  color: #ffb4b4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.glassri-auth-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--glassri-space-3);
+  text-align: center;
+  padding: var(--glassri-space-5) 0;
+}
+.glassri-auth-success__ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--glassri-surface-soft);
+  border: 1px solid var(--glassri-border-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+.glassri-auth-success__svg { width: 52px; height: 52px; }
+.glassri-auth-success__circle {
+  fill: none;
+  stroke: var(--glassri-emerald);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: glassri-auth-draw 0.7s var(--glassri-ease) forwards;
+}
+.glassri-auth-success__check {
+  fill: none;
+  stroke: var(--glassri-emerald);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: glassri-auth-draw 0.45s var(--glassri-ease) 0.45s forwards;
+}
+@keyframes glassri-auth-draw { to { stroke-dashoffset: 0; } }
+.glassri-auth-success__title {
+  margin: 0;
+  font-size: 24px;
+  color: var(--glassri-ivory);
+}
+.glassri-auth-success__message {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--glassri-ivory-dim);
+  max-width: 320px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassri-auth-wave__band { animation: none; }
+  .glassri-login-card__body,
+  .glassri-login-card__body--shake { animation: none; }
+  .glassri-login-card__morph { transition: none; }
+  .glassri-auth-tabs__indicator { transition: none; }
+  .glassri-auth-success__circle,
+  .glassri-auth-success__check { animation: none; stroke-dashoffset: 0; }
+  .glassri-social-btn { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glassri-auth-shell,
+  .glassri-auth-shell__sheet--curved,
+  .glassri-auth-tabs,
+  .glassri-social-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .glassri-auth-shell,
+  .glassri-auth-tabs,
+  .glassri-social-btn,
+  .glassri-auth-success__ring {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    forced-color-adjust: none;
+  }
+  .glassri-auth-tabs__indicator { background: Highlight; }
+  .glassri-auth-tabs__tab--active { color: HighlightText; }
+  .glassri-auth-success__circle,
+  .glassri-auth-success__check { stroke: CanvasText; }
+}
