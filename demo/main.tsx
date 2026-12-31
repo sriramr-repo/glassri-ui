@@ -1,4 +1,5 @@
 import { StrictMode, useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 import type { GlassDeal, GlassTask } from "../src";
 import { createRoot } from "react-dom/client";
 import {
@@ -50,7 +51,6 @@ import {
   GlassIconButton,
   GlassInput,
   GlassModal,
-  GlassNavbar,
   GlassOTP,
   GlassPagination,
   GlassProgress,
@@ -66,7 +66,31 @@ import {
   GlassTextarea,
   GlassToast,
   GlassTooltip,
+  GlassAdaptiveSidebar,
+  GlassAdaptiveSurface,
+  GlassAgentPanel,
+  GlassCopyPill,
+  GlassElasticSlider,
+  GlassHoldToConfirm,
+  GlassLensSegmented,
+  GlassLensSlider,
+  GlassLensSwitch,
+  GlassMaterialDials,
+  GlassMergeButton,
+  GlassMorphMenu,
+  GlassMorphSelect,
+  GlassRefractSurface,
+  GlassRefractionDefs,
+  GlassScrollEdge,
+  GlassSearchMorph,
+  GlassShareBloom,
+  GlassSheet,
+  GlassShrinkNavbar,
+  GlassSlideToConfirm,
+  GlassTabBar,
+  GLASSRI_GEM_THEMES,
 } from "../src";
+import type { GlassAppearance, GlassMaterialVars } from "../src";
 import "../src/glassri.css";
 import "./demo.css";
 
@@ -78,9 +102,10 @@ const TAB_ACCENTS: Record<string, string> = {
   studio: "linear-gradient(160deg, rgba(255,143,171,0.82), rgba(190,72,105,0.82))",
   ai: "linear-gradient(160deg, rgba(45,212,191,0.82), rgba(13,128,118,0.82))",
   crm: "linear-gradient(160deg, rgba(255,183,94,0.85), rgba(198,110,36,0.85))",
+  liquid: "linear-gradient(160deg, rgba(94,234,212,0.85), rgba(124,92,255,0.85))",
 };
 
-const TAB_ORDER = ["overview", "controls", "navigation", "data", "studio", "ai", "crm"];
+const TAB_ORDER = ["overview", "controls", "navigation", "data", "studio", "ai", "liquid", "crm"];
 
 const CRM_STAGES = [
   { id: "qualification", label: "Qualification", tone: "sapphire" as const },
@@ -144,7 +169,7 @@ function App() {
   const [city, setCity] = useState("");
   const [step, setStep] = useState(1);
   const [date, setDate] = useState<Date | null>(new Date(2026, 11, 29));
-  const [prompt, setPrompt] = useState("Draft a launch note for Glassri UI 0.3");
+  const [prompt, setPrompt] = useState("Draft a launch note for Glassri UI 0.4");
   const [model, setModel] = useState("Glassri One");
   const [deals, setDeals] = useState<GlassDeal[]>(INITIAL_DEALS);
   const [crmTasks, setCrmTasks] = useState<GlassTask[]>(INITIAL_TASKS);
@@ -154,6 +179,14 @@ function App() {
   const [crmOwner, setCrmOwner] = useState("All owners");
   const [crmSort, setCrmSort] = useState("value");
   const [crmNotice, setCrmNotice] = useState("");
+  const [liquidTab, setLiquidTab] = useState("home");
+  const [sheet, setSheet] = useState(false);
+  const [liquidNotice, setLiquidNotice] = useState("");
+  const [appearance, setAppearance] = useState<GlassAppearance>({ look: "Clear Crystal", palette: "champagne", frost: 62, roundness: 22, material: "regular", solid: false });
+  const [gem, setGem] = useState("");
+  const [materialVars, setMaterialVars] = useState<GlassMaterialVars>({});
+  const [frostTier, setFrostTier] = useState(false);
+  const [backdropLum, setBackdropLum] = useState(55);
   const [messages, setMessages] = useState<Array<{ role: "user" | "assistant"; text: string }>>([
     { role: "user", text: "Give me the short version. Why glass, why now?" },
     {
@@ -198,10 +231,10 @@ function App() {
   };
 
   return (
-    <div className="glassri">
+    <div className={appearance.solid ? "glassri glassri-solid" : "glassri"}>
       <div className="backdrop" aria-hidden="true" />
       <div className="shell">
-        <GlassNavbar
+        <GlassShrinkNavbar
           brand="Glassri UI"
           mark="G"
           links={[
@@ -211,6 +244,7 @@ function App() {
             { label: "Data", href: "#data", current: tab === "data" },
             { label: "Studio", href: "#studio", current: tab === "studio" },
             { label: "AI", href: "#ai", current: tab === "ai" },
+            { label: "Liquid", href: "#liquid", current: tab === "liquid" },
             { label: "CRM", href: "#crm", current: tab === "crm" },
           ]}
           actions={
@@ -226,7 +260,7 @@ function App() {
         />
 
         <header className="hero">
-          <GlassBadge tone="emerald">Version 0.3 · MIT License</GlassBadge>
+          <GlassBadge tone="emerald">Version 0.4 · MIT License</GlassBadge>
           <h1>
             Glass, cut like <em>a jewel.</em>
           </h1>
@@ -243,7 +277,7 @@ function App() {
             </GlassButton>
           </div>
           <div className="hero__meta">
-            <GlassBadge>64 components</GlassBadge>
+            <GlassBadge>86 components</GlassBadge>
             <GlassBadge tone="sapphire">React 18+</GlassBadge>
             <GlassBadge tone="amethyst">TypeScript</GlassBadge>
             <GlassBadge tone="rose">Reduced motion ready</GlassBadge>
@@ -262,6 +296,7 @@ function App() {
               { value: "data", label: "Data", accent: TAB_ACCENTS.data },
               { value: "studio", label: "Studio", accent: TAB_ACCENTS.studio },
               { value: "ai", label: "AI", accent: TAB_ACCENTS.ai },
+              { value: "liquid", label: "Liquid", accent: TAB_ACCENTS.liquid },
               { value: "crm", label: "CRM", accent: TAB_ACCENTS.crm },
             ]}
           />
@@ -378,6 +413,39 @@ function App() {
                 </div>
               </div>
             </GlassCard>
+            <div className="grid grid--two">
+              <GlassCard>
+                <h2 className="card-title">Adaptive sidebar</h2>
+                <p className="card-sub">Collapses to an icon rail with snap widths.</p>
+                <GlassAdaptiveSidebar
+                  heading="Workspace"
+                  brand="Glassri"
+                  value={side}
+                  onChange={setSide}
+                  items={[
+                    { value: "overview", label: "Overview", icon: "⌂", count: 3 },
+                    { value: "pipeline", label: "Pipeline", icon: "◆", count: 8 },
+                    { value: "customers", label: "Customers", icon: "◎", count: 24 },
+                  ]}
+                />
+              </GlassCard>
+              <GlassCard>
+                <h2 className="card-title">Liquid tab bar</h2>
+                <p className="card-sub">Name pill expands on the active item, highlight stretches and snaps.</p>
+                <GlassTabBar
+                  value={side}
+                  onChange={setSide}
+                  items={[
+                    { value: "overview", label: "Overview", icon: "⌂" },
+                    { value: "pipeline", label: "Pipeline", icon: "◆", badge: 8 },
+                    { value: "customers", label: "Customers", icon: "◎" },
+                  ]}
+                />
+                <div style={{ marginTop: 18 }}>
+                  <GlassSearchMorph placeholder="Search the workspace" />
+                </div>
+              </GlassCard>
+            </div>
             <div className="grid grid--two">
               <GlassEmptyState
                 icon="◇"
@@ -531,7 +599,7 @@ function App() {
                 </div>
                 <GlassTimeline
                   items={[
-                    { title: "Glassri UI 0.3 scoped", description: "Wave 2, the AI set, and the CRM set, 36 new components.", time: "Tonight", tone: "champagne" },
+                    { title: "Glassri UI 0.4 scoped", description: "The Liquid release, 22 new components.", time: "Tonight", tone: "champagne" },
                     { title: "Chrome kept quiet", description: "Floating bars retired. The reading screen stays yours.", time: "Earlier", tone: "rose" },
                     { title: "First 28 shipped locally", description: "Matte surfaces, champagne accents, zero dependencies.", time: "Dec 29", tone: "emerald" },
                   ]}
@@ -550,14 +618,14 @@ function App() {
                 name="Salon"
                 price="$0"
                 description="For personal projects and first pieces."
-                features={["All 64 components", "MIT license", "Light and dark themes"]}
+                features={["All 86 components", "MIT license", "Light and dark themes"]}
                 ctaLabel="Start free"
               />
               <GlassPricingCard
                 name="Atelier"
                 price="$49"
                 description="For client work that needs the full house treatment."
-                features={["All 64 components", "AI and CRM sets", "Priority updates", "Client project rights"]}
+                features={["All 86 components", "AI and CRM sets", "Priority updates", "Client project rights"]}
                 ctaLabel="Choose Atelier"
                 featured
                 badge="Most loved"
@@ -612,15 +680,15 @@ function App() {
                   <div className="stack" style={{ gap: 12 }}>
                     <GlassAgentStatus name="Research agent" status="working" detail="Reading the component audit" progress={72} />
                     <GlassAgentStatus name="Design agent" status="thinking" detail="Balancing champagne against rose" />
-                    <GlassAgentStatus name="Build agent" status="done" detail="64 components compiled clean" progress={100} />
+                    <GlassAgentStatus name="Build agent" status="done" detail="86 components compiled clean" progress={100} />
                   </div>
                 </GlassCard>
                 <GlassCard>
                   <h2 className="card-title">Tool calls, shown honestly</h2>
                   <p className="card-sub">What ran, with what input, and what came back.</p>
                   <div className="stack" style={{ gap: 12 }}>
-                    <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 64" output="64 matches, all matte, all accessible" duration="0.8s" />
-                    <GlassToolCallCard name="render_screenshots" status="running" input="tabs: 7, widths: desktop and mobile" />
+                    <GlassToolCallCard name="search_components" status="done" input="query: glass, limit: 86" output="86 matches, all matte, all accessible" duration="0.8s" />
+                    <GlassToolCallCard name="render_screenshots" status="running" input="tabs: 8, widths: desktop, tablet, mobile" />
                   </div>
                   <div style={{ margin: "20px 0" }}>
                     <GlassDivider label="Sources" />
@@ -631,11 +699,20 @@ function App() {
                     <GlassCitationChip index={3} label="Release notes" href="#ai" />
                   </div>
                 </GlassCard>
+                <GlassAgentPanel
+                  title="Agent panel"
+                  agents={[
+                    { id: "research", name: "Research agent", status: "working", detail: "Reading the audit", icon: "✦" },
+                    { id: "design", name: "Design agent", status: "thinking", detail: "Balancing champagne", icon: "◆" },
+                  ]}
+                  automations={[{ id: "brief", name: "Morning brief", detail: "Weekdays at 6 AM", enabled: true }]}
+                  call={{ name: "Pri Krish", detail: "Workspace review", durationLabel: "04:12", onEndCall: () => setToast(true) }}
+                />
                 <GlassCard>
                   <h2 className="card-title">Streaming, with a caret</h2>
                   <p className="card-sub">Text arrives like it is being cut live, then rests.</p>
                   <p style={{ margin: 0, fontSize: 16 }}>
-                    <GlassStreamingText text="Glassri UI 0.3 ships 64 components. Wave 2 brought the studio pieces, the AI set brought the conversation, the CRM set brought the pipeline, and the chrome stayed quiet." />
+                    <GlassStreamingText text="Glassri UI 0.4 ships 86 components. The Liquid release bends light at the rim, lenses the thumbs, morphs the menus, and keeps every surface readable." />
                   </p>
                 </GlassCard>
               </div>
@@ -643,6 +720,264 @@ function App() {
           </section>
         )}
 
+
+        {tab === "liquid" && (
+          <section className={`section stack section--from-${direction}`} id="liquid">
+            <GlassRefractionDefs />
+            <GlassAlert
+              tone="info"
+              title="The Liquid release"
+              description="Rim refraction, named materials, adaptive tint, lensing thumbs, morphing overlays, confirm patterns, and product surfaces. Eighty-six components, zero runtime dependencies."
+            />
+
+            <div className="liquid-stage">
+              <div className="liquid-stage__art" aria-hidden="true" />
+              <div className="liquid-stage__row">
+                <GlassRefractSurface className="liquid-hero" radius={28} strength={24} tier={frostTier ? "frost" : undefined}>
+                  <GlassBadge tone="emerald">Rim refraction</GlassBadge>
+                  <h2 className="card-title" style={{ marginTop: 12 }}>Light bends at the edge. Words stay calm.</h2>
+                  <p className="card-sub" style={{ marginBottom: 0 }}>
+                    A displacement map warps the backdrop at the rim while the center stays neutral and readable.
+                    Safari and Firefox take the frost tier automatically.
+                  </p>
+                </GlassRefractSurface>
+                <div className="stack" style={{ gap: 14 }}>
+                  <GlassRefractSurface className="liquid-chip" radius={999} strength={18} tier={frostTier ? "frost" : undefined}>
+                    <strong>Refraction pill</strong>
+                  </GlassRefractSurface>
+                  <GlassRefractSurface className="liquid-chip" radius={20} strength={16} look="frost-veil" tier={frostTier ? "frost" : undefined}>
+                    <strong>Frost Veil</strong>
+                  </GlassRefractSurface>
+                  <GlassRefractSurface className="liquid-chip" radius={20} strength={16} look="prism-warp" tier={frostTier ? "frost" : undefined}>
+                    <strong>Prism Warp</strong>
+                  </GlassRefractSurface>
+                  <GlassSwitch
+                    title="Force frost tier"
+                    description="Preview the Safari and Firefox fallback."
+                    checked={frostTier}
+                    onChange={setFrostTier}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid--two">
+              <GlassCard>
+                <h2 className="card-title">Lensing controls</h2>
+                <p className="card-sub">Press and drag. Thumbs swell into clear lenses and spring home.</p>
+                <div className="stack" style={{ gap: 18 }}>
+                  <GlassLensSwitch title="Champagne accents" description="Gold for the moments that matter." defaultChecked />
+                  <GlassLensSlider label="Frost depth" defaultValue={62} formatValue={(v) => `${v}%`} />
+                  <GlassLensSegmented
+                    label="Pipeline view"
+                    options={[
+                      { value: "board", label: "Board" },
+                      { value: "list", label: "List" },
+                      { value: "chart", label: "Chart" },
+                    ]}
+                    defaultValue="board"
+                  />
+                  <GlassElasticSlider label="Elastic volume" defaultValue={40} formatValue={(v) => `${v}%`} />
+                </div>
+              </GlassCard>
+
+              <GlassCard>
+                <h2 className="card-title">Morphing overlays</h2>
+                <p className="card-sub">Menus grow out of their trigger and fold back in. Escape always works.</p>
+                <div className="row" style={{ alignItems: "flex-start", minHeight: 190 }}>
+                  <GlassMorphMenu
+                    label="Deal actions"
+                    items={[
+                      { label: "Advance stage", shortcut: "A", onSelect: () => setLiquidNotice("Deal advanced a stage.") },
+                      { label: "Assign owner", shortcut: "O", onSelect: () => setLiquidNotice("Owner picker opened.") },
+                      { label: "Archive deal", danger: true, onSelect: () => setLiquidNotice("Deal archived.") },
+                    ]}
+                  />
+                  <GlassMorphSelect
+                    label="Stage"
+                    options={[
+                      { value: "qualification", label: "Qualification" },
+                      { value: "proposal", label: "Proposal" },
+                      { value: "negotiation", label: "Negotiation" },
+                      { value: "closing", label: "Closing" },
+                    ]}
+                    defaultValue="proposal"
+                    onChange={(value) => setLiquidNotice(`Stage set to ${value}.`)}
+                  />
+                  <GlassSearchMorph placeholder="Search deals" onSubmit={(value) => setLiquidNotice(value ? `Searching for ${value}.` : "Search cleared.")} />
+                </div>
+                {liquidNotice ? <GlassBadge tone="emerald">{liquidNotice}</GlassBadge> : null}
+              </GlassCard>
+            </div>
+
+            <div className="grid grid--two">
+              <GlassCard>
+                <h2 className="card-title">Confirm with intent</h2>
+                <p className="card-sub">Destructive and high value actions earn a deliberate gesture, keyboard included.</p>
+                <div className="stack" style={{ gap: 16 }}>
+                  <GlassHoldToConfirm label="Hold to delete deal" doneLabel="Deal deleted" onConfirm={() => setLiquidNotice("Hold confirmed. Deal deleted.")} />
+                  <GlassSlideToConfirm label="Slide to send invoice" doneLabel="Invoice sent" onConfirm={() => setLiquidNotice("Slide confirmed. Invoice sent.")} />
+                  <div className="row">
+                    <GlassCopyPill text="glassri-ui@0.4.0" label="Copy install tag" onCopy={() => setLiquidNotice("Install tag copied.")} />
+                    <GlassMergeButton
+                      label="Deploy workspace"
+                      workingLabel="Deploying"
+                      doneLabel="Deployed"
+                      onAction={() => new Promise((resolve) => window.setTimeout(resolve, 1100))}
+                    />
+                  </div>
+                  <div style={{ paddingTop: 54 }}>
+                    <GlassShareBloom
+                      actions={[
+                        { label: "Copy link", icon: "⧉", onSelect: () => setLiquidNotice("Link copied.") },
+                        { label: "Email", icon: "✉", onSelect: () => setLiquidNotice("Email draft opened.") },
+                        { label: "Message", icon: "✦", onSelect: () => setLiquidNotice("Message draft opened.") },
+                      ]}
+                    />
+                  </div>
+                </div>
+              </GlassCard>
+
+              <GlassCard>
+                <h2 className="card-title">Adaptive tint and ink</h2>
+                <p className="card-sub">Drag the backdrop luminance. Tint density and ink tone hold 4.5 to 1 contrast.</p>
+                <GlassSlider label="Backdrop luminance" min={0} max={100} value={backdropLum} formatValue={(v) => `${v}%`} onChange={(e) => setBackdropLum(Number(e.target.value))} />
+                <div
+                  className="liquid-adaptive-stage"
+                  style={{ background: `linear-gradient(140deg, hsl(42 60% ${8 + backdropLum * 0.8}%), hsl(210 55% ${6 + backdropLum * 0.75}%))` }}
+                >
+                  <GlassAdaptiveSurface className="liquid-adaptive-card" backdropLuminance={backdropLum / 100}>
+                    <strong>Readable over anything</strong>
+                    <span>Photos, charts, busy boards. The surface solves its own tint.</span>
+                  </GlassAdaptiveSurface>
+                </div>
+                <div className="row" style={{ marginTop: 16 }}>
+                  <span className="glassri-surface glassri-material-regular liquid-material-chip">Regular material</span>
+                  <span className="glassri-surface glassri-material-clear liquid-material-chip">Clear, dimmed</span>
+                  <span className="glassri-surface glassri-elev-5 glassri-rim glassri-noise liquid-material-chip">Elevation 5, rim, noise</span>
+                </div>
+              </GlassCard>
+            </div>
+
+            <div className="grid grid--two">
+              <GlassCard>
+                <h2 className="card-title">Material dials</h2>
+                <p className="card-sub">Refraction, depth, dispersion, and frost, driving CSS variables live. Dispersion ships at zero, matte first.</p>
+                <GlassMaterialDials onChange={(_values, vars) => setMaterialVars(vars)} />
+                <div className="liquid-dial-preview" style={materialVars as CSSProperties}>
+                  <strong>Preview surface</strong>
+                  <span>Variables apply to any target you choose.</span>
+                </div>
+              </GlassCard>
+
+              <GlassCard>
+                <h2 className="card-title">Appearance, materials, solid tier</h2>
+                <p className="card-sub">Named looks, regular and clear materials, gemstone themes, and the solid surfaces toggle.</p>
+                <div className={gem}>
+                  <GlassAppearanceSwitcher value={appearance} onChange={setAppearance} />
+                </div>
+                <div className="row" style={{ marginTop: 16 }} role="radiogroup" aria-label="Gemstone theme">
+                  <GlassButton variant={gem === "" ? "gold" : "ghost"} size="sm" onClick={() => setGem("")}>Champagne</GlassButton>
+                  {GLASSRI_GEM_THEMES.map((theme) => (
+                    <GlassButton key={theme.className} variant={gem === theme.className ? "gold" : "ghost"} size="sm" onClick={() => setGem(theme.className)}>
+                      {theme.name}
+                    </GlassButton>
+                  ))}
+                </div>
+              </GlassCard>
+            </div>
+
+            <div className="grid grid--two">
+              <div className="stack">
+                <GlassCard>
+                  <h2 className="card-title">Adaptive sidebar</h2>
+                  <p className="card-sub">Snaps between full width and icon rail. Badges become dots.</p>
+                  <GlassAdaptiveSidebar
+                    heading="Workspace"
+                    brand="Glassri"
+                    value={liquidTab}
+                    onChange={setLiquidTab}
+                    items={[
+                      { value: "home", label: "Home", icon: "⌂", count: 3 },
+                      { value: "pipeline", label: "Pipeline", icon: "◆", count: 8 },
+                      { value: "customers", label: "Customers", icon: "◎", count: 24 },
+                      { value: "reports", label: "Reports", icon: "▦" },
+                    ]}
+                  />
+                </GlassCard>
+                <GlassCard>
+                  <h2 className="card-title">Liquid tab bar</h2>
+                  <p className="card-sub">The active name pill expands. The highlight stretches, then snaps home.</p>
+                  <GlassTabBar
+                    value={liquidTab}
+                    onChange={setLiquidTab}
+                    items={[
+                      { value: "home", label: "Home", icon: "⌂" },
+                      { value: "pipeline", label: "Pipeline", icon: "◆", badge: 8 },
+                      { value: "customers", label: "Customers", icon: "◎" },
+                      { value: "reports", label: "Reports", icon: "▦" },
+                    ]}
+                  />
+                </GlassCard>
+              </div>
+
+              <div className="stack">
+                <GlassCard>
+                  <h2 className="card-title">Scroll edge fade</h2>
+                  <p className="card-sub">Content dissolves under the glass edge. Scroll inside the list.</p>
+                  <GlassScrollEdge label="Activity, scrollable" height={230}>
+                    <div className="stack" style={{ gap: 10, padding: 4 }}>
+                      {["Meridian Bank moved to Proposal", "Helios Health opened the deck", "Orbit Fitness signed the packet", "Summit Legal requested terms", "Vantage Media booked a review", "Northwind Retail expanded locations", "Atlas Logistics renewed support", "Cedar and Co approved pricing", "Jordan Ellis replied to the thread", "Maya Chen joined the workspace"].map((line) => (
+                        <div key={line} className="glassri-surface glassri-surface--soft liquid-scroll-row">{line}</div>
+                      ))}
+                    </div>
+                  </GlassScrollEdge>
+                </GlassCard>
+                <GlassCard>
+                  <h2 className="card-title">Sheet with detents</h2>
+                  <p className="card-sub">Drag between 40, 70, and 100 percent. Flick to dismiss.</p>
+                  <GlassButton variant="gold" onClick={() => setSheet(true)}>Open deal sheet</GlassButton>
+                </GlassCard>
+              </div>
+            </div>
+
+            <div className="grid grid--two">
+              <GlassAgentPanel
+                title="Agents"
+                agents={[
+                  { id: "research", name: "Research agent", status: "working", detail: "Reading the audit", icon: "✦" },
+                  { id: "design", name: "Design agent", status: "thinking", detail: "Balancing champagne", icon: "◆" },
+                  { id: "build", name: "Build agent", status: "done", detail: "86 components clean", icon: "◎" },
+                ]}
+                automations={[
+                  { id: "brief", name: "Morning brief", detail: "Weekdays at 6 AM", enabled: true },
+                  { id: "digest", name: "Pipeline digest", detail: "Fridays", enabled: false },
+                ]}
+                call={{ name: "Pri Krish", detail: "Workspace review", durationLabel: "04:12", onEndCall: () => setLiquidNotice("Call ended.") }}
+              />
+              <GlassCard>
+                <h2 className="card-title">Container query snap fit</h2>
+                <p className="card-sub">Cards read their slot width and adapt, in a sidebar, a grid, or a modal alike.</p>
+                <div className="glassri-cq">
+                  <div className="glassri-cq-card">
+                    <div className="glassri-cq-card__head">
+                      <span className="glassri-cq-card__title">Meridian Bank</span>
+                      <GlassBadge tone="amethyst">Proposal</GlassBadge>
+                    </div>
+                    <span className="glassri-cq-card__meta">Private client dashboard suite · Owner Sri Ramanan</span>
+                    <span className="glassri-cq-card__value">$210,000</span>
+                    <span className="glassri-cq-card__actions">
+                      <GlassButton size="sm" variant="gold">Advance</GlassButton>
+                      <GlassButton size="sm" variant="ghost">Open</GlassButton>
+                    </span>
+                  </div>
+                </div>
+              </GlassCard>
+            </div>
+
+
+          </section>
+        )}
 
         {tab === "crm" && (
           <section className={`section stack section--from-${direction}`} id="crm">
@@ -862,8 +1197,18 @@ function App() {
               </div>
               <GlassCard>
                 <h2 className="card-title">Appearance</h2>
-                <p className="card-sub">Glass look, palette, frost, and roundness with a live preview chip.</p>
-                <GlassAppearanceSwitcher />
+                <p className="card-sub">Named materials, regular and clear, gemstone themes, solid tier, frost, and roundness, live.</p>
+                <div className={gem}>
+                  <GlassAppearanceSwitcher value={appearance} onChange={setAppearance} />
+                </div>
+                <div className="row" style={{ marginTop: 16 }} role="radiogroup" aria-label="Gemstone theme">
+                  <GlassButton variant={gem === "" ? "gold" : "ghost"} size="sm" onClick={() => setGem("")}>Champagne</GlassButton>
+                  {GLASSRI_GEM_THEMES.map((theme) => (
+                    <GlassButton key={theme.className} variant={gem === theme.className ? "gold" : "ghost"} size="sm" onClick={() => setGem(theme.className)}>
+                      {theme.name}
+                    </GlassButton>
+                  ))}
+                </div>
               </GlassCard>
             </div>
           </section>
@@ -879,6 +1224,17 @@ function App() {
 
 
       
+      <GlassSheet open={sheet} onClose={() => setSheet(false)} title="Meridian Bank, deal detail">
+        <div className="stack" style={{ gap: 14 }}>
+          <p style={{ margin: 0, lineHeight: 1.65 }}>
+            Private client dashboard suite. Proposal stage, 55 percent probability, close date Jan 28.
+            Drag the sheet between detents, or flick it down to dismiss.
+          </p>
+          <GlassHoldToConfirm label="Hold to advance stage" doneLabel="Stage advanced" onConfirm={() => setLiquidNotice("Meridian Bank advanced.")} />
+          <GlassButton variant="ghost" onClick={() => setSheet(false)}>Close sheet</GlassButton>
+        </div>
+      </GlassSheet>
+
       <GlassCommandPalette
         open={command}
         onClose={() => setCommand(false)}
@@ -886,12 +1242,14 @@ function App() {
           if (item.id === "studio") changeTab("studio");
           if (item.id === "ai") changeTab("ai");
           if (item.id === "crm") changeTab("crm");
+          if (item.id === "liquid") changeTab("liquid");
           if (item.id === "vault") setModal(true);
           if (item.id === "drawer") setDrawer(true);
         }}
         items={[
           { id: "studio", label: "Go to Studio", hint: "Wave 2 components", icon: "◆", group: "Navigate" },
           { id: "ai", label: "Go to AI set", hint: "Prompt, chat, agents", icon: "✦", group: "Navigate" },
+          { id: "liquid", label: "Go to Liquid", hint: "Refraction, lensing, morphs", icon: "◍", group: "Navigate" },
           { id: "crm", label: "Go to CRM workspace", hint: "Pipeline, revenue, customers", icon: "◆", group: "Navigate" },
           { id: "vault", label: "Open the vault", hint: "License and pack details", icon: "◎", group: "Actions" },
           { id: "drawer", label: "Open the fitting drawer", hint: "Side sheet with actions", icon: "▦", group: "Actions" },
@@ -952,7 +1310,7 @@ function App() {
         <div className="glassri glassri-toast-stack">
           <GlassToast
             title="Glassri UI is yours"
-            description="Sixty-four components, one stylesheet, zero runtime dependencies."
+            description="Eighty-six components, one stylesheet, zero runtime dependencies."
             onClose={() => setToast(false)}
           />
         </div>

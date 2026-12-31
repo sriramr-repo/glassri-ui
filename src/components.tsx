@@ -2732,6 +2732,8 @@ export interface GlassAppearance {
   palette: string;
   frost: number;
   roundness: number;
+  material?: "regular" | "clear";
+  solid?: boolean;
 }
 
 export interface GlassAppearanceSwitcherProps {
@@ -2743,7 +2745,7 @@ export interface GlassAppearanceSwitcherProps {
 }
 
 export function GlassAppearanceSwitcher({
-  looks = ["Matte", "Frosted", "Clear", "Smoked"],
+  looks = ["Matte", "Frosted", "Clear", "Smoked", "Clear Crystal", "Frost Veil", "Prism Warp", "Deep Dome"],
   palettes = [
     { id: "champagne", label: "Champagne", colors: ["#e6c98c", "#c9a86a", "#8c6c3a"] },
     { id: "emerald", label: "Emerald", colors: ["#7ce8c8", "#2fbf9b", "#177a62"] },
@@ -2776,7 +2778,7 @@ export function GlassAppearanceSwitcher({
               className={cx("glassri-appearance__look", appearance.look === look && "glassri-appearance__look--active")}
               onClick={() => update({ look })}
             >
-              <span className={`glassri-appearance__swatch glassri-appearance__swatch--${look.toLowerCase()}`} aria-hidden="true" />
+              <span className={`glassri-appearance__swatch glassri-appearance__swatch--${look.toLowerCase().replace(/\s+/g, "-")}`} aria-hidden="true" />
               {look}
             </button>
           ))}
@@ -2800,6 +2802,29 @@ export function GlassAppearanceSwitcher({
           ))}
         </span>
       </div>
+      <div className="glassri-appearance__group">
+        <span className="glassri-field__label" id="glassri-material-label">Material</span>
+        <span className="glassri-appearance__looks" role="radiogroup" aria-labelledby="glassri-material-label">
+          {(["regular", "clear"] as const).map((material) => (
+            <button
+              key={material}
+              type="button"
+              role="radio"
+              aria-checked={(appearance.material ?? "regular") === material}
+              className={cx("glassri-appearance__look", (appearance.material ?? "regular") === material && "glassri-appearance__look--active")}
+              onClick={() => update({ material })}
+            >
+              {material === "regular" ? "Regular" : "Clear"}
+            </button>
+          ))}
+        </span>
+      </div>
+      <GlassSwitch
+        title="Solid surfaces"
+        description="Opaque tier for maximum legibility. Refraction and blur switch off."
+        checked={appearance.solid ?? false}
+        onChange={(solid) => update({ solid })}
+      />
       <GlassSlider
         label="Frost"
         min={0}
@@ -2822,6 +2847,7 @@ export function GlassAppearanceSwitcher({
         className="glassri-appearance__preview"
         style={{
           borderRadius: appearance.roundness,
+          ...(appearance.solid ? { background: "rgba(24, 28, 38, 0.96)", backdropFilter: "none" } : {}),
           background: `linear-gradient(150deg, ${palette.colors[0]}${Math.round(appearance.frost * 0.9).toString(16).padStart(2, "0")}, rgba(255,255,255,${0.05 + appearance.frost / 400}))`,
           backdropFilter: `blur(${4 + appearance.frost / 4}px) saturate(145%)`,
         }}
@@ -2831,7 +2857,7 @@ export function GlassAppearanceSwitcher({
         <span className="glassri-appearance__preview-dot" style={{ background: palette.colors[1] }} aria-hidden="true" />
         <span>
           <strong>{appearance.look} · {palette.label}</strong>
-          <small>Frost {appearance.frost}% · Corners {appearance.roundness}px</small>
+          <small>{appearance.solid ? "Solid" : appearance.material === "clear" ? "Clear material" : "Regular material"} · Frost {appearance.frost}% · Corners {appearance.roundness}px</small>
         </span>
       </div>
     </div>

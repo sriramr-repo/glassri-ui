@@ -1,6 +1,6 @@
 {
   "author": "Sriram Ramanan",
-  "description": "Glassri UI. A luxury glass component pack for React. Matte Liquid Glass surfaces, champagne accents, accessible controls, AI and CRM interface sets, zero runtime dependencies.",
+  "description": "Glassri UI. A luxury glass component pack for React. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, AI, CRM, and Liquid interface sets, zero runtime dependencies.",
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -51,5 +51,5 @@
   },
   "type": "module",
   "types": "./src/index.ts",
-  "version": "0.3.0"
+  "version": "0.4.0"
 }
