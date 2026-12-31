@@ -2,7 +2,7 @@
 
 > Glassri UI is a luxury glass component pack for React. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, auth login pages, voice, gamification, maps, gantt, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second. Original implementation, MIT license, built by Sri.
 
-Machine readable component index for coding agents. Current release: 0.6.0 with 133 components. The 0.5.0 families and the 0.6.0 auth set are indexed in their own sections near the end of this file, grouped by family in the same one line format.
+Machine readable component index for coding agents. Current release: 0.6.1 with 133 components. Motion rules: ease-out never linear for UI motion, 40ms list stagger via .glassri-stagger, button press scale 0.96 with spring return, UI animation 200 to 300ms, menus open from the trigger edge. The 0.5.0 families and the 0.6.0 auth set are indexed in their own sections near the end of this file, grouped by family in the same one line format.
 
 ## Install
 
@@ -52,7 +52,10 @@ Rules that always apply:
 - Accessibility built in: labels, roles, visible two-tone focus rings, full keyboard support, `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, and `forced-colors` tiers, plus a manual solid surfaces toggle. Keep labels meaningful when you compose; never strip aria props a component accepts.
 - Zero runtime dependencies. React and React DOM are peer dependencies only.
 
-## Component index: 133 components in 0.6.0
+Design rules arsenal: docs/design-rules.md holds material, spacing, color jobs, five motion rules (ease-out never linear, 40ms stagger, press scale 0.96, 200 to 300ms, menus open from trigger), interaction, and layout rules. Read it before building surfaces.
+
+## Component index: 133 components in 0.6.1
+
 
 Format: Name: purpose. Key props in parentheses. Required props have no question mark in the source types.
 

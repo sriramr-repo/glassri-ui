@@ -530,7 +530,7 @@ export function GlassNumberTicker({
                 className="glassri-ticker__strip"
                 style={{
                   transform: `translateY(${-digit}em)`,
-                  transitionDelay: `${Math.min(fromRight, 6) * 45}ms`,
+                  transitionDelay: `${Math.min(fromRight, 6) * 40}ms`,
                 }}
               >
                 {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (

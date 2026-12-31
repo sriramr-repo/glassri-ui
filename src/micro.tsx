@@ -1562,7 +1562,7 @@ export function GlassShareBloom({
     const radians = (angle * Math.PI) / 180;
     const x = Math.cos(radians) * radius;
     const y = Math.sin(radians) * radius;
-    const delay = open ? index * 45 : (count - 1 - index) * 30;
+    const delay = open ? index * 40 : (count - 1 - index) * 30;
     return {
       "--glassri-bloom-x": `${x.toFixed(1)}px`,
       "--glassri-bloom-y": `${y.toFixed(1)}px`,

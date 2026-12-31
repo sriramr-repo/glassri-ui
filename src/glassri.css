@@ -102,7 +102,7 @@
 .glassri-surface--soft { background: var(--glassri-surface-soft); box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
 .glassri-card { padding: var(--glassri-pad-card); }
 .glassri-card--flush { padding: 0; overflow: hidden; }
-.glassri-card--hover { transition: transform 0.45s var(--glassri-ease), box-shadow 0.45s var(--glassri-ease), background 0.45s var(--glassri-ease); }
+.glassri-card--hover { transition: transform 0.3s var(--glassri-ease), box-shadow 0.3s var(--glassri-ease), background 0.3s var(--glassri-ease); }
 .glassri-card--hover:hover { transform: translateY(-3px); background: var(--glassri-surface-strong); box-shadow: var(--glassri-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
 
 /* Buttons */
@@ -126,7 +126,7 @@
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transition: transform 0.35s var(--glassri-ease), filter 0.35s var(--glassri-ease), border-color 0.35s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-ease), filter 0.3s var(--glassri-ease), border-color 0.3s var(--glassri-ease);
   user-select: none;
   text-decoration: none;
   white-space: nowrap;
@@ -172,7 +172,7 @@
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: transform 0.35s var(--glassri-ease), filter 0.35s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-ease), filter 0.3s var(--glassri-ease);
 }
 .glassri-icon-btn:hover { transform: translateY(-1px) scale(1.04); filter: brightness(1.1); }
 .glassri-icon-btn:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -255,13 +255,13 @@
   position: relative; cursor: pointer; padding: 0;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: background 0.4s var(--glassri-ease), border-color 0.4s var(--glassri-ease);
+  transition: background 0.3s var(--glassri-ease), border-color 0.3s var(--glassri-ease);
 }
 .glassri-switch__thumb {
   position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
   background: linear-gradient(160deg, #fffdf6, #d9d2c2);
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  transition: transform 0.45s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-ease);
 }
 .glassri-switch[aria-checked="true"] { background: linear-gradient(160deg, rgba(201, 168, 106, 0.9), rgba(140, 108, 58, 0.9)); border-color: rgba(255, 240, 210, 0.6); }
 .glassri-switch[aria-checked="true"] .glassri-switch__thumb { transform: translateX(22px); }
@@ -277,7 +277,7 @@
   color: #241a08; font-size: 15px; font-weight: 800;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: background 0.35s var(--glassri-ease), border-color 0.35s var(--glassri-ease);
+  transition: background 0.3s var(--glassri-ease), border-color 0.3s var(--glassri-ease);
   pointer-events: none;
 }
 .glassri-check__box span { opacity: 0; transform: scale(0.5); transition: all 0.3s var(--glassri-ease); }
@@ -324,14 +324,14 @@
   background: var(--glassri-tab-accent, linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.14)));
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.55s var(--glassri-ease), width 0.55s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-ease), width 0.3s var(--glassri-ease);
   pointer-events: none;
 }
 .glassri-tab {
   appearance: none; position: relative; z-index: 1; border: 0; background: transparent;
   color: var(--glassri-ivory-dim); font: inherit; font-size: 14.5px; font-weight: 650;
   height: var(--glassri-control-sm); padding: 0 var(--glassri-space-5); border-radius: var(--glassri-radius-pill); cursor: pointer; white-space: nowrap;
-  transition: color 0.35s var(--glassri-ease);
+  transition: color 0.3s var(--glassri-ease);
 }
 .glassri-tab:hover { color: var(--glassri-ivory); }
 .glassri-tab[aria-selected="true"] { color: var(--glassri-ivory); }
@@ -370,7 +370,7 @@
   display: flex; align-items: center; gap: 12px; text-align: left;
   color: var(--glassri-ivory-dim); font: inherit; font-size: 15px; font-weight: 600;
   height: var(--glassri-row); padding: 0 12px; border-radius: var(--glassri-radius-sm); cursor: pointer;
-  transition: all 0.35s var(--glassri-ease);
+  transition: all 0.3s var(--glassri-ease);
 }
 .glassri-sidebar__item:hover { color: var(--glassri-ivory); background: rgba(255, 255, 255, 0.08); }
 .glassri-sidebar__item[aria-current="page"] {
@@ -412,9 +412,9 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex; align-items: center; justify-content: center; padding: 20px;
-  animation: glassri-fade 0.35s var(--glassri-ease);
+  animation: glassri-fade 0.3s var(--glassri-ease);
 }
-.glassri-modal { width: min(520px, 100%); padding: var(--glassri-pad-card); animation: glassri-rise 0.5s var(--glassri-ease); }
+.glassri-modal { width: min(520px, 100%); padding: var(--glassri-pad-card); animation: glassri-rise 0.3s var(--glassri-ease); }
 .glassri-modal__title { font-family: var(--glassri-font-display); font-size: 27px; margin: 0 0 12px; font-weight: 700; }
 .glassri-modal__body { color: var(--glassri-ivory-dim); line-height: 1.65; font-size: 15.5px; }
 .glassri-modal__actions { display: flex; justify-content: flex-end; gap: var(--glassri-gap-cards); margin-top: 20px; flex-wrap: wrap; }
@@ -422,7 +422,7 @@
 @keyframes glassri-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 
 .glassri-toast-stack { position: fixed; right: 22px; bottom: 22px; z-index: 70; display: flex; flex-direction: column; gap: 12px; max-width: min(380px, calc(100vw - 44px)); }
-.glassri-toast { display: flex; gap: 12px; align-items: flex-start; padding: var(--glassri-pad-panel); animation: glassri-rise 0.5s var(--glassri-ease); }
+.glassri-toast { display: flex; gap: 12px; align-items: flex-start; padding: var(--glassri-pad-panel); animation: glassri-rise 0.3s var(--glassri-ease); }
 .glassri-toast__icon { font-size: 19px; line-height: 1.2; }
 .glassri-toast__title { font-weight: 700; font-size: 15px; }
 .glassri-toast__desc { color: var(--glassri-ivory-dim); font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
@@ -459,7 +459,7 @@
 .glassri-progress__bar {
   height: 100%; border-radius: var(--glassri-radius-pill);
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne), var(--glassri-champagne-bright));
-  transition: width 0.9s var(--glassri-ease);
+  transition: width 0.3s var(--glassri-ease);
 }
 
 .glassri-table-wrap { overflow-x: auto; }
@@ -481,9 +481,9 @@
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 20px 20px; color: var(--glassri-ivory); font: inherit; font-size: 16px; font-weight: 650; text-align: left;
 }
-.glassri-accordion__chevron { transition: transform 0.45s var(--glassri-ease); color: var(--glassri-champagne); flex: none; }
+.glassri-accordion__chevron { transition: transform 0.3s var(--glassri-ease); color: var(--glassri-champagne); flex: none; }
 .glassri-accordion__trigger[aria-expanded="true"] .glassri-accordion__chevron { transform: rotate(180deg); }
-.glassri-accordion__panel { padding: 0 20px 20px; color: var(--glassri-ivory-dim); line-height: 1.65; font-size: 15px; animation: glassri-fade 0.4s var(--glassri-ease); }
+.glassri-accordion__panel { padding: 0 20px 20px; color: var(--glassri-ivory-dim); line-height: 1.65; font-size: 15px; animation: glassri-fade 0.3s var(--glassri-ease); }
 .glassri-accordion__trigger:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); border-radius: var(--glassri-radius-sm); }
 
 /* OTP, skeleton, divider, empty state */
@@ -549,7 +549,7 @@
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .glassri-command-backdrop { align-items: flex-start; padding-top: min(14vh, calc(var(--glassri-gap-sections) * 4)); }
-.glassri-command { width: min(620px, 100%); padding: 12px; animation: glassri-rise 0.45s var(--glassri-ease); }
+.glassri-command { width: min(620px, 100%); padding: 12px; animation: glassri-rise 0.3s var(--glassri-ease); }
 .glassri-command__search {
   display: flex; align-items: center; gap: 12px; height: var(--glassri-row); padding: 0 12px;
   border-bottom: 1px solid var(--glassri-border-soft); color: var(--glassri-ivory-faint);
@@ -584,7 +584,7 @@
 .glassri-menu, .glassri-popover {
   position: absolute; top: calc(100% + 10px); left: 0; z-index: 55;
   display: flex; flex-direction: column; gap: 4px; padding: 8px; min-width: 240px;
-  animation: glassri-rise 0.35s var(--glassri-ease);
+  animation: glassri-rise 0.3s var(--glassri-ease);
 }
 .glassri-menu--end { left: auto; right: 0; }
 .glassri-menu__item {
@@ -603,12 +603,12 @@
 .glassri-drawer-backdrop {
   position: fixed; inset: 0; z-index: 60; background: rgba(5, 7, 11, 0.55);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  display: flex; justify-content: flex-end; animation: glassri-fade 0.35s var(--glassri-ease);
+  display: flex; justify-content: flex-end; animation: glassri-fade 0.3s var(--glassri-ease);
 }
 .glassri-drawer {
   width: min(420px, 92vw); height: 100%; border-radius: 28px 0 0 28px; border-right: 0;
   padding: var(--glassri-pad-card); display: flex; flex-direction: column; gap: 16px;
-  animation: glassri-slide-in 0.55s var(--glassri-ease); overflow-y: auto;
+  animation: glassri-slide-in 0.3s var(--glassri-ease); overflow-y: auto;
 }
 .glassri-drawer--left { margin-right: auto; border-radius: 0 28px 28px 0; border-left: 0; border-right: 1px solid var(--glassri-border); animation-name: glassri-slide-in-left; }
 @keyframes glassri-slide-in { from { transform: translateX(48px); opacity: 0; } }
@@ -629,13 +629,13 @@
   position: absolute; top: 4px; left: 0; height: calc(100% - 8px); border-radius: var(--glassri-radius-pill);
   background: linear-gradient(160deg, rgba(233, 211, 162, 0.92), rgba(169, 136, 78, 0.92));
   border: 1px solid rgba(255, 240, 210, 0.55); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-  transition: transform 0.55s var(--glassri-ease), width 0.55s var(--glassri-ease); pointer-events: none;
+  transition: transform 0.3s var(--glassri-ease), width 0.3s var(--glassri-ease); pointer-events: none;
 }
 .glassri-segmented__option {
   appearance: none; position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer;
   color: var(--glassri-ivory-dim); font: inherit; font-size: 14px; font-weight: 650;
   height: var(--glassri-control-sm); padding: 0 var(--glassri-pad-control-x); border-radius: var(--glassri-radius-pill); white-space: nowrap;
-  transition: color 0.35s var(--glassri-ease);
+  transition: color 0.3s var(--glassri-ease);
 }
 .glassri-segmented__option[aria-checked="true"] { color: #241a08; }
 .glassri-segmented__option:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -653,7 +653,7 @@
 .glassri-radio__dot::after {
   content: ""; width: 12px; height: 12px; border-radius: 50%;
   background: linear-gradient(160deg, #e9d3a2, #c9a86a);
-  transform: scale(0); transition: transform 0.35s var(--glassri-ease);
+  transform: scale(0); transition: transform 0.3s var(--glassri-ease);
 }
 .glassri-radio input:checked + .glassri-radio__dot { border-color: rgba(201, 168, 106, 0.8); }
 .glassri-radio input:checked + .glassri-radio__dot::after { transform: scale(1); }
@@ -665,7 +665,7 @@
 .glassri-combobox__list {
   position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 50;
   padding: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 264px; overflow-y: auto;
-  animation: glassri-rise 0.35s var(--glassri-ease);
+  animation: glassri-rise 0.3s var(--glassri-ease);
 }
 .glassri-combobox__option {
   appearance: none; border: 0; background: transparent; cursor: pointer; text-align: left; width: 100%;
@@ -716,7 +716,7 @@
   width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--glassri-border); background: var(--glassri-surface-soft); font-weight: 750; font-size: 14.5px;
   backdrop-filter: var(--glassri-blur); -webkit-backdrop-filter: var(--glassri-blur);
-  transition: all 0.4s var(--glassri-ease); position: relative; z-index: 1;
+  transition: all 0.3s var(--glassri-ease); position: relative; z-index: 1;
 }
 .glassri-stepper__step[data-state="done"] .glassri-stepper__dot {
   background: linear-gradient(160deg, #e9d3a2, #c9a86a); color: #241a08; border-color: rgba(255, 240, 210, 0.6);
@@ -808,7 +808,7 @@
   background: linear-gradient(160deg, #e9d3a2, #c9a86a 60%, #a9884e); color: #241a08;
   font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 8px 20px rgba(201, 168, 106, 0.35);
-  transition: transform 0.35s var(--glassri-ease), opacity 0.35s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-ease), opacity 0.3s var(--glassri-ease);
 }
 .glassri-prompt__send:hover:not(:disabled) { transform: translateY(-1px) scale(1.04); }
 .glassri-prompt__send:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -882,7 +882,7 @@
 .glassri-agent__progress span {
   display: block; height: 100%; border-radius: var(--glassri-radius-pill);
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne), var(--glassri-champagne-bright));
-  transition: width 0.9s var(--glassri-ease);
+  transition: width 0.3s var(--glassri-ease);
 }
 
 .glassri-toolcall { padding: 20px 20px; display: flex; flex-direction: column; gap: 12px; }
@@ -946,9 +946,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 :root {
   --glassri-spring: cubic-bezier(0.34, 1.4, 0.4, 1);
   --glassri-glide: cubic-bezier(0.22, 1, 0.36, 1);
-  --glassri-dur-fast: 180ms;
-  --glassri-dur: 320ms;
-  --glassri-dur-slow: 560ms;
+  --glassri-dur-fast: 200ms;
+  --glassri-dur: 260ms;
+  --glassri-dur-slow: 300ms;
 }
 .glassri-btn, .glassri-icon-btn, .glassri-tab, .glassri-segmented__option,
 .glassri-sidebar__item, .glassri-navbar__link, .glassri-pagination__btn,
@@ -1041,7 +1041,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 @keyframes glassri-rise-out { to { opacity: 0; transform: translateY(12px) scale(0.98); } }
 .glassri-closing .glassri-command { animation: glassri-drop-out 240ms var(--glassri-glide) forwards; }
 @keyframes glassri-drop-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); } }
-.glassri-closing .glassri-drawer { animation: glassri-slide-out 320ms var(--glassri-glide) forwards; }
+.glassri-closing .glassri-drawer { animation: glassri-slide-out 0.3s var(--glassri-glide) forwards; }
 @keyframes glassri-slide-out { to { transform: translateX(56px); opacity: 0; } }
 .glassri-closing .glassri-drawer--left { animation-name: glassri-slide-out-left; }
 @keyframes glassri-slide-out-left { to { transform: translateX(-56px); opacity: 0; } }
@@ -1056,18 +1056,18 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-accordion__chevron { transition: transform var(--glassri-dur) var(--glassri-spring); }
 
 /* Progress, stepper, timeline, sparkline */
-.glassri-progress__bar { width: 100%; transform-origin: left center; transition: transform 1s var(--glassri-glide); will-change: transform; }
-.glassri-agent__progress span { width: 100%; transform-origin: left center; transition: transform 1s var(--glassri-glide); }
+.glassri-progress__bar { width: 100%; transform-origin: left center; transition: transform 0.3s var(--glassri-glide); will-change: transform; }
+.glassri-agent__progress span { width: 100%; transform-origin: left center; transition: transform 0.3s var(--glassri-glide); }
 .glassri-stepper__dot { transition: transform var(--glassri-dur) var(--glassri-spring), background-color var(--glassri-dur) var(--glassri-glide), border-color var(--glassri-dur) var(--glassri-glide), box-shadow var(--glassri-dur) var(--glassri-glide), color var(--glassri-dur) var(--glassri-glide); }
 .glassri-stepper__step[data-state="current"] .glassri-stepper__dot { transform: scale(1.1); }
 .glassri-stepper__step::before { transition: background-color var(--glassri-dur-slow) var(--glassri-glide); }
-.glassri-timeline__item::before { transform-origin: top center; animation: glassri-line-grow 1s var(--glassri-glide) both; }
+.glassri-timeline__item::before { transform-origin: top center; animation: glassri-line-grow 0.3s var(--glassri-glide) both; }
 @keyframes glassri-line-grow { from { transform: scaleY(0); } }
 .glassri-timeline__dot { animation: glassri-dot-pop var(--glassri-dur-slow) var(--glassri-spring) both; }
 @keyframes glassri-dot-pop { from { transform: scale(0); } }
 .glassri-stat__spark polyline {
   stroke-dasharray: 100; stroke-dashoffset: 100;
-  animation: glassri-draw 1.4s var(--glassri-glide) 0.15s forwards;
+  animation: glassri-draw 0.3s var(--glassri-glide) 0.15s forwards;
 }
 @keyframes glassri-draw { to { stroke-dashoffset: 0; } }
 .glassri-skeleton { animation-duration: 2.2s; }
@@ -1143,7 +1143,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-deal__value { font-family: var(--glassri-font-display); font-size: 27px; font-weight: 700; margin-top: 12px; font-variant-numeric: tabular-nums; }
 .glassri-deal__prob { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--glassri-ivory-dim); font-variant-numeric: tabular-nums; }
 .glassri-deal__prob-track { flex: 1; height: 7px; border-radius: var(--glassri-radius-pill); overflow: hidden; background: rgba(255,255,255,0.13); border: 1px solid var(--glassri-border-soft); }
-.glassri-deal__prob-track span { display: block; height: 100%; width: 100%; transform-origin: left; border-radius: inherit; background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne-bright)); transition: transform 1s var(--glassri-glide); }
+.glassri-deal__prob-track span { display: block; height: 100%; width: 100%; transform-origin: left; border-radius: inherit; background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne-bright)); transition: transform 0.3s var(--glassri-glide); }
 .glassri-deal__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
 .glassri-deal__owner { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--glassri-ivory-dim); }
 .glassri-deal__owner .glassri-avatar { width: var(--glassri-avatar); height: var(--glassri-avatar); font-size: 11px; }
@@ -1160,7 +1160,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-customer__stats dt { font-size: 10.5px; font-weight: 750; letter-spacing: 0.11em; text-transform: uppercase; color: var(--glassri-ivory-faint); }
 .glassri-customer__stats dd { margin: 0; font-weight: 700; font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .glassri-customer__health { height: 8px; border-radius: var(--glassri-radius-pill); overflow: hidden; background: rgba(255,255,255,0.13); border: 1px solid var(--glassri-border-soft); display: block; }
-.glassri-customer__health span { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, rgba(47,191,155,0.7), var(--glassri-emerald)); transition: transform 1s var(--glassri-glide); }
+.glassri-customer__health span { display: block; height: 100%; width: 100%; transform-origin: left; background: linear-gradient(90deg, rgba(47,191,155,0.7), var(--glassri-emerald)); transition: transform 0.3s var(--glassri-glide); }
 
 .glassri-quota { position: relative; margin: 0; display: inline-flex; align-items: center; justify-content: center; }
 .glassri-quota svg { transform: rotate(-90deg); }
@@ -1168,7 +1168,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-quota__arc {
   fill: none; stroke: url(#glassri-quota-gradient); stroke: var(--glassri-champagne);
   stroke-width: 9; stroke-linecap: round;
-  transition: stroke-dashoffset 1.2s var(--glassri-glide);
+  transition: stroke-dashoffset 0.3s var(--glassri-glide);
   filter: drop-shadow(0 0 6px rgba(201,168,106,0.45));
 }
 .glassri-quota__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; padding: 20px; }
@@ -1193,8 +1193,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-chart__ranges button:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
 .glassri-chart__plot { position: relative; }
 .glassri-revenue__svg { width: 100%; height: auto; display: block; }
-.glassri-revenue__line { fill: none; stroke: var(--glassri-champagne-bright); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: glassri-draw 1.3s var(--glassri-glide) forwards; }
-.glassri-revenue__area { opacity: 0; animation: glassri-fade 1s var(--glassri-glide) 0.25s forwards; }
+.glassri-revenue__line { fill: none; stroke: var(--glassri-champagne-bright); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: glassri-draw 0.3s var(--glassri-glide) forwards; }
+.glassri-revenue__area { opacity: 0; animation: glassri-fade 0.3s var(--glassri-glide) 0.16s forwards; }
 .glassri-revenue__average { stroke: rgba(110,168,255,0.75); stroke-width: 1.6; stroke-dasharray: 6 6; }
 .glassri-revenue__dot { fill: var(--glassri-ink); stroke: var(--glassri-champagne-bright); stroke-width: 2.4; transition: r var(--glassri-dur-fast) var(--glassri-spring); }
 .glassri-chart__axis { fill: var(--glassri-ivory-faint); font-size: 12px; font-weight: 650; font-family: var(--glassri-font); }
@@ -1210,14 +1210,14 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-bars__col { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; min-width: 0; }
 .glassri-bars__value { font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
 .glassri-bars__track { width: min(52px, 100%); height: 150px; display: flex; align-items: flex-end; border-radius: var(--glassri-radius-nested); background: rgba(255,255,255,0.05); border: 1px solid var(--glassri-border-soft); overflow: hidden; }
-.glassri-bars__bar { display: block; width: 100%; height: 100%; transform-origin: bottom; border-radius: 14px 14px 0 0; animation: glassri-bar-grow 1s var(--glassri-glide) both; }
+.glassri-bars__bar { display: block; width: 100%; height: 100%; transform-origin: bottom; border-radius: 14px 14px 0 0; animation: glassri-bar-grow 0.3s var(--glassri-glide) both; }
 @keyframes glassri-bar-grow { from { transform: scaleY(0); } }
 .glassri-bars__label { font-size: 12px; font-weight: 700; color: var(--glassri-ivory-dim); text-align: center; }
 
 .glassri-donut { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .glassri-donut__ring { position: relative; width: 168px; height: 168px; flex: none; }
 .glassri-donut__ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.glassri-donut__arc { fill: none; stroke-width: 11; stroke-linecap: butt; animation: glassri-fade 0.9s var(--glassri-glide) both; }
+.glassri-donut__arc { fill: none; stroke-width: 11; stroke-linecap: butt; animation: glassri-fade 0.3s var(--glassri-glide) both; }
 .glassri-donut__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
 .glassri-donut__center strong { font-family: var(--glassri-font-display); font-size: 27px; font-variant-numeric: tabular-nums; }
 .glassri-donut__center small { font-size: 11px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--glassri-ivory-faint); }
@@ -1231,13 +1231,13 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-funnel__meta strong { color: var(--glassri-ivory); font-variant-numeric: tabular-nums; }
 .glassri-funnel__meta small { margin-left: auto; color: var(--glassri-ivory-faint); font-size: 12px; font-weight: 650; }
 .glassri-funnel__track { height: 26px; border-radius: var(--glassri-radius-nested); overflow: hidden; background: rgba(255,255,255,0.05); border: 1px solid var(--glassri-border-soft); }
-.glassri-funnel__bar { display: block; height: 100%; width: 100%; transform-origin: left; border-radius: var(--glassri-radius-nested); animation: glassri-funnel-grow 1s var(--glassri-glide) both; }
+.glassri-funnel__bar { display: block; height: 100%; width: 100%; transform-origin: left; border-radius: var(--glassri-radius-nested); animation: glassri-funnel-grow 0.3s var(--glassri-glide) both; }
 @keyframes glassri-funnel-grow { from { transform: scaleX(0); } }
 
 .glassri-activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .glassri-activity__item { display: flex; gap: 12px; position: relative; padding-bottom: 20px; animation: glassri-rise var(--glassri-dur-slow) var(--glassri-spring); }
 .glassri-activity__item:last-child { padding-bottom: 0; }
-.glassri-activity__item::before { content: ""; position: absolute; left: 17px; top: 40px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(201,168,106,0.45), rgba(255,255,255,0.08)); transform-origin: top; animation: glassri-line-grow 1s var(--glassri-glide) both; }
+.glassri-activity__item::before { content: ""; position: absolute; left: 17px; top: 40px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(180deg, rgba(201,168,106,0.45), rgba(255,255,255,0.08)); transform-origin: top; animation: glassri-line-grow 0.3s var(--glassri-glide) both; }
 .glassri-activity__item:last-child::before { display: none; }
 .glassri-activity__icon {
   width: 36px; height: 36px; flex: none; z-index: 1; border-radius: var(--glassri-radius-nested);
@@ -2012,7 +2012,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(var(--glassri-elev-blur-radius, var(--glassri-blur-radius-md))) saturate(150%);
   -webkit-backdrop-filter: blur(var(--glassri-elev-blur-radius, var(--glassri-blur-radius-md))) saturate(150%);
-  transition: background-color 0.32s var(--glassri-ease), color 0.32s var(--glassri-ease);
+  transition: background-color 0.3s var(--glassri-ease), color 0.3s var(--glassri-ease);
 }
 .glassri-adaptive[data-glassri-ink-tone="dark"] {
   border-color: rgba(23, 26, 33, 0.2);
@@ -2065,7 +2065,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 /* Settle motion for surfaces entering or changing size. Transform and
    opacity only, spring timed, reduced motion gated below. */
 .glassri-settle {
-  animation: glassri-liquid-settle 0.56s var(--glassri-spring) both;
+  animation: glassri-liquid-settle 0.3s var(--glassri-spring) both;
 }
 @keyframes glassri-liquid-settle {
   from { opacity: 0; transform: translateY(14px) scale(0.97); }
@@ -2379,9 +2379,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   -webkit-backdrop-filter: blur(6px) saturate(120%);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   transition:
-    background-color 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.3s var(--glassri-ease);
 }
 .glassri-touch-glass:active,
@@ -2416,7 +2416,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   opacity: 0;
-  transition: opacity 0.35s var(--glassri-ease);
+  transition: opacity 0.3s var(--glassri-ease);
 }
 .glassri-touch-glass:hover::before,
 .glassri-touch-glass:focus-visible::before,
@@ -2448,7 +2448,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: background-color 0.45s var(--glassri-ease), border-color 0.45s var(--glassri-ease);
+  transition: background-color 0.3s var(--glassri-ease), border-color 0.3s var(--glassri-ease);
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
@@ -2466,7 +2466,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
     0 4px 14px rgba(0, 0, 0, 0.35),
     inset 0 1px 2px rgba(255, 255, 255, 0.55),
     inset 0 -6px 12px rgba(201, 168, 106, 0.28);
-  transition: transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
 }
 .glassri-lens-switch[aria-checked="true"] .glassri-lens-switch__thumb { transform: translateX(26px); }
@@ -2497,7 +2497,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-lens-slider__track-wrap,
 .glassri-elastic-slider__track-wrap {
   position: relative; height: 44px;
-  transition: transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   touch-action: pan-y;
 }
 .glassri-lens-slider__track,
@@ -2512,7 +2512,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 }
 .glassri-elastic-slider__track {
   height: 10px;
-  transition: transform 0.35s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   transform-origin: center;
 }
 .glassri-lens-slider__fill,
@@ -2536,7 +2536,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   pointer-events: none;
   transition:
     left 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.35s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     box-shadow 0.3s var(--glassri-ease);
   will-change: transform;
 }
@@ -2548,7 +2548,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   pointer-events: none;
   transition:
     left 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.4s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     box-shadow 0.3s var(--glassri-ease);
   will-change: transform;
 }
@@ -2569,7 +2569,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   white-space: nowrap; pointer-events: none; opacity: 0;
   transition:
     opacity 0.3s var(--glassri-ease),
-    transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     left 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-lens-slider__bubble[data-active] { opacity: 1; transform: translate(-50%, 0) scale(1); }
@@ -2610,8 +2610,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
     inset 0 -8px 14px rgba(120, 88, 40, 0.35);
   pointer-events: none; opacity: 0;
   transition:
-    transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    width 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    width 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.25s var(--glassri-ease);
   will-change: transform;
 }
@@ -2646,7 +2646,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-morph-menu__trigger-label { position: relative; z-index: 1; }
 .glassri-morph-menu__chevron {
   position: relative; z-index: 1; display: inline-block;
-  transition: transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-morph-menu__trigger[data-open] .glassri-morph-menu__chevron { transform: rotate(180deg); }
 .glassri-morph-menu__panel {
@@ -2662,8 +2662,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   box-shadow: var(--glassri-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transform-origin: var(--glassri-morph-ox, 50%) var(--glassri-morph-oy, -12px);
   transition:
-    transform 0.48s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity 0.32s var(--glassri-ease);
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.3s var(--glassri-ease);
   will-change: transform, opacity;
 }
 .glassri-morph-menu__panel--end { left: auto; right: 0; }
@@ -2678,7 +2678,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex; align-items: center; gap: 12px; text-align: left;
   padding: 12px 12px; border-radius: var(--glassri-radius-nested);
   color: var(--glassri-ivory); font: inherit; font-size: 14.5px; font-weight: 600;
-  transition: background-color 0.25s var(--glassri-ease), transform 0.35s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: background-color 0.25s var(--glassri-ease), transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-morph-menu__item:hover,
 .glassri-morph-menu__item:focus-visible { background: rgba(255, 255, 255, 0.1); outline: none; }
@@ -2709,10 +2709,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-size: 15.5px; font-weight: 600; text-align: left;
   transform-origin: top center;
   transition:
-    background-color 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color 0.45s var(--glassri-ease),
-    border-radius 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+    background-color 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.3s var(--glassri-ease),
+    border-radius 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   user-select: none; -webkit-user-select: none;
 }
 .glassri-morph-select__trigger[data-open] {
@@ -2724,7 +2724,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-morph-select__value { position: relative; z-index: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .glassri-morph-select__chevron {
   position: relative; z-index: 1; flex: none; display: inline-block;
-  transition: transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-morph-select__trigger[data-open] .glassri-morph-select__chevron { transform: rotate(180deg); }
 .glassri-morph-select__panel {
@@ -2740,9 +2740,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   box-shadow: var(--glassri-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transform-origin: top center;
   transition:
-    transform 0.5s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.3s var(--glassri-ease),
-    border-radius 0.5s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+    border-radius 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform, opacity;
 }
 .glassri-morph-select__panel::before {
@@ -2752,7 +2752,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: rgba(201, 168, 106, 0.35);
   filter: blur(3px);
   opacity: 0;
-  transition: opacity 0.35s var(--glassri-ease);
+  transition: opacity 0.3s var(--glassri-ease);
   pointer-events: none;
 }
 .glassri-morph-select__panel[data-phase="opening"],
@@ -2796,7 +2796,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(160deg, #e9d3a2, #c9a86a 60%, #a9884e);
   transform: scaleX(var(--glassri-hold-progress, 0));
   transform-origin: left center;
-  transition: transform 0.35s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   pointer-events: none;
 }
 .glassri-hold__button[data-status="holding"] .glassri-hold__fill { transition: none; }
@@ -2813,7 +2813,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-hold__labels { position: relative; z-index: 1; display: grid; }
 .glassri-hold__labels > span {
   grid-area: 1 / 1; opacity: 0; transform: translateY(5px);
-  transition: opacity 0.3s var(--glassri-ease), transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity 0.3s var(--glassri-ease), transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-hold__labels > span[data-visible] { opacity: 1; transform: translateY(0); }
 .glassri-hold__button[data-status="done"] { color: #241a08; border-color: rgba(255, 240, 210, 0.65); }
@@ -2839,7 +2839,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(160deg, rgba(233, 211, 162, 0.92), rgba(169, 136, 78, 0.92));
   transform: scaleX(var(--glassri-slide-progress, 0));
   transform-origin: left center;
-  transition: transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   pointer-events: none;
 }
 .glassri-slide-confirm__track[data-status="dragging"] .glassri-slide-confirm__fill { transition: none; }
@@ -2864,7 +2864,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   color: #241a08; font-size: 24px; font-weight: 700; line-height: 1;
   box-shadow: 0 5px 16px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   transform: translateX(calc(var(--glassri-slide-progress, 0) * var(--glassri-slide-travel, 220px)));
-  transition: transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 0.3s var(--glassri-ease);
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 0.3s var(--glassri-ease);
   will-change: transform;
 }
 .glassri-slide-confirm__track[data-status="dragging"] .glassri-slide-confirm__thumb {
@@ -2881,10 +2881,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-size: 14px; font-weight: 650; white-space: nowrap;
   user-select: none; -webkit-user-select: none;
   transition:
-    background-color 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color 0.45s var(--glassri-ease),
+    background-color 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color 0.3s var(--glassri-ease),
     color 0.3s var(--glassri-ease),
-    transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.3s var(--glassri-ease);
 }
 .glassri-copy-pill:hover { transform: translateY(-1px); }
@@ -2894,7 +2894,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-copy-pill__icon > span,
 .glassri-copy-pill__labels > span {
   grid-area: 1 / 1; opacity: 0; transform: translateY(5px) scale(0.92);
-  transition: opacity 0.28s var(--glassri-ease), transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity 0.28s var(--glassri-ease), transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-copy-pill__icon > span[data-visible],
 .glassri-copy-pill__labels > span[data-visible] { opacity: 1; transform: translateY(0) scale(1); }
@@ -2933,7 +2933,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 }
 .glassri-share-bloom__trigger-icon {
   position: relative; z-index: 1; display: inline-block;
-  transition: transform 0.5s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-share-bloom__trigger[data-open] .glassri-share-bloom__trigger-icon { transform: rotate(135deg) scale(0.92); }
 .glassri-share-bloom__actions {
@@ -2947,10 +2947,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   opacity: 0; visibility: hidden; pointer-events: none;
   transform: translate(0, 0) scale(0.35);
   transition:
-    transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) var(--glassri-bloom-delay, 0ms),
-    opacity 0.32s var(--glassri-ease) var(--glassri-bloom-delay, 0ms),
-    visibility 0s linear 0.55s,
-    background-color 0.4s var(--glassri-ease);
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) var(--glassri-bloom-delay, 0ms),
+    opacity 0.3s var(--glassri-ease) var(--glassri-bloom-delay, 0ms),
+    visibility 0s linear 0.16s,
+    background-color 0.3s var(--glassri-ease);
   will-change: transform, opacity;
   user-select: none; -webkit-user-select: none;
 }
@@ -2960,10 +2960,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   opacity: 1; visibility: visible; pointer-events: auto;
   transform: translate(var(--glassri-bloom-x, 0), var(--glassri-bloom-y, 0)) scale(1);
   transition:
-    transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) var(--glassri-bloom-delay, 0ms),
-    opacity 0.32s var(--glassri-ease) var(--glassri-bloom-delay, 0ms),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) var(--glassri-bloom-delay, 0ms),
+    opacity 0.3s var(--glassri-ease) var(--glassri-bloom-delay, 0ms),
     visibility 0s,
-    background-color 0.4s var(--glassri-ease);
+    background-color 0.3s var(--glassri-ease);
 }
 .glassri-share-bloom[data-phase="closing"] .glassri-share-bloom__action { visibility: visible; }
 .glassri-share-bloom__action:hover {
@@ -2985,9 +2985,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   white-space: nowrap; cursor: pointer;
   box-shadow: var(--glassri-shadow-sm);
   transition:
-    color 0.35s var(--glassri-ease),
-    border-color 0.45s var(--glassri-ease),
-    transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    color 0.3s var(--glassri-ease),
+    border-color 0.3s var(--glassri-ease),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.3s var(--glassri-ease);
   user-select: none; -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -3010,14 +3010,14 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-pill);
   background-color: rgba(27, 32, 43, 0.94);
   background-image: var(--glassri-surface-soft);
-  transition: background-color 0.55s var(--glassri-ease);
+  transition: background-color 0.3s var(--glassri-ease);
 }
 .glassri-merge-button__body::after {
   content: "";
   position: absolute; inset: 0; border-radius: inherit;
   background: linear-gradient(160deg, #e9d3a2, #c9a86a 60%, #a9884e);
   opacity: 0;
-  transition: opacity 0.55s var(--glassri-ease);
+  transition: opacity 0.3s var(--glassri-ease);
 }
 .glassri-merge-button[data-state="working"] .glassri-merge-button__body::after,
 .glassri-merge-button[data-state="done"] .glassri-merge-button__body::after { opacity: 1; }
@@ -3028,8 +3028,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(160deg, #e9d3a2, #c9a86a 60%, #a9884e);
   transform: translateX(0) scale(1);
   transition:
-    transform 0.65s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    opacity 0.45s var(--glassri-ease);
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.3s var(--glassri-ease);
   will-change: transform, opacity;
 }
 .glassri-merge-button[data-state="working"] .glassri-merge-button__droplet {
@@ -3054,8 +3054,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   opacity: 0;
   transform: translateY(-50%) scale(0.3);
   transition:
-    opacity 0.35s var(--glassri-ease),
-    transform 0.55s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+    opacity 0.3s var(--glassri-ease),
+    transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   pointer-events: none;
 }
 .glassri-merge-button[data-state="done"] .glassri-merge-button__badge {
@@ -3064,13 +3064,13 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 }
 .glassri-merge-button__labels {
   position: relative; z-index: 2; display: grid;
-  transition: transform 0.5s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-merge-button[data-state="done"] .glassri-merge-button__labels { transform: translateX(-13px); }
 .glassri-merge-button__labels > span {
   grid-area: 1 / 1; text-align: center;
   opacity: 0; transform: translateY(6px);
-  transition: opacity 0.3s var(--glassri-ease), transform 0.45s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity 0.3s var(--glassri-ease), transform 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-merge-button__labels > span[data-visible] { opacity: 1; transform: translateY(0); }
 
@@ -3209,7 +3209,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   pointer-events: none;
   backdrop-filter: blur(7px) saturate(140%);
   -webkit-backdrop-filter: blur(7px) saturate(140%);
-  transition: opacity 0.35s var(--glassri-wavec-glide);
+  transition: opacity 0.3s var(--glassri-wavec-glide);
 }
 .glassri-scroll-edge__blur--top {
   top: 0;
@@ -3230,26 +3230,26 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-navbar--shrinkable {
   transform-origin: top center;
   transition:
-    transform 0.55s var(--glassri-wavec-spring),
-    padding 0.55s var(--glassri-wavec-spring),
-    background-color 0.4s var(--glassri-wavec-glide),
-    box-shadow 0.4s var(--glassri-wavec-glide),
-    border-radius 0.55s var(--glassri-wavec-spring);
+    transform 0.3s var(--glassri-wavec-spring),
+    padding 0.3s var(--glassri-wavec-spring),
+    background-color 0.3s var(--glassri-wavec-glide),
+    box-shadow 0.3s var(--glassri-wavec-glide),
+    border-radius 0.3s var(--glassri-wavec-spring);
 }
 .glassri-navbar--shrinkable .glassri-navbar__mark {
-  transition: transform 0.55s var(--glassri-wavec-spring);
+  transition: transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-navbar--shrinkable .glassri-navbar__brand-text {
   display: inline-block;
-  transition: transform 0.55s var(--glassri-wavec-spring), opacity 0.35s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), opacity 0.3s var(--glassri-wavec-glide);
   transform-origin: left center;
 }
 .glassri-navbar--shrinkable .glassri-navbar__link {
   transition:
     color 0.3s var(--glassri-wavec-glide),
     background-color 0.3s var(--glassri-wavec-glide),
-    padding 0.55s var(--glassri-wavec-spring),
-    font-size 0.55s var(--glassri-wavec-spring);
+    padding 0.3s var(--glassri-wavec-spring),
+    font-size 0.3s var(--glassri-wavec-spring);
 }
 .glassri-navbar--shrunk {
   padding: 8px 8px 8px 16px;
@@ -3301,7 +3301,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.35), 0 8px 20px rgba(0, 0, 0, 0.24);
   pointer-events: none;
   /* Stretch is set inline as a wider span; the spring snaps it home. */
-  transition: transform 0.6s var(--glassri-wavec-spring), width 0.6s var(--glassri-wavec-spring);
+  transition: transform 0.3s var(--glassri-wavec-spring), width 0.3s var(--glassri-wavec-spring);
 }
 .glassri-tabbar--fixed .glassri-tabbar__pill { bottom: 7px; }
 .glassri-tabbar__item {
@@ -3325,7 +3325,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   justify-content: center;
   gap: 0;
-  transition: transform 0.45s var(--glassri-wavec-spring);
+  transition: transform 0.3s var(--glassri-wavec-spring);
   transform-origin: var(--glassri-press-origin, 50%) 50%;
 }
 .glassri-tabbar__item--pressed .glassri-tabbar__content {
@@ -3343,7 +3343,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-size: 19px;
   line-height: 1;
   flex: none;
-  transition: transform 0.5s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-tabbar__label {
   max-width: 0;
@@ -3355,10 +3355,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   letter-spacing: 0.01em;
   transform: translateX(-4px) scale(0.92);
   transition:
-    max-width 0.55s var(--glassri-wavec-spring),
-    opacity 0.35s var(--glassri-wavec-glide),
-    transform 0.55s var(--glassri-wavec-spring),
-    margin 0.55s var(--glassri-wavec-spring);
+    max-width 0.3s var(--glassri-wavec-spring),
+    opacity 0.3s var(--glassri-wavec-glide),
+    transform 0.3s var(--glassri-wavec-spring),
+    margin 0.3s var(--glassri-wavec-spring);
 }
 .glassri-tabbar__item--active { color: var(--glassri-ivory); }
 .glassri-tabbar__item--active .glassri-tabbar__icon {
@@ -3422,7 +3422,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 }
 .glassri-gem-emerald, .glassri-gem-sapphire, .glassri-gem-amethyst,
 .glassri-gem-ruby, .glassri-gem-topaz {
-  transition: --glassri-champagne 0.5s ease;
+  transition: --glassri-champagne 0.3s var(--glassri-ease-out);
 }
 
 /* Pick 12: adaptive sidebar, snap widths 248px and 72px */
@@ -3434,7 +3434,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   flex-direction: column;
   gap: 4px;
   overflow: hidden;
-  transition: width 0.6s var(--glassri-wavec-spring), padding 0.6s var(--glassri-wavec-spring);
+  transition: width 0.3s var(--glassri-wavec-spring), padding 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar--collapsed { width: var(--glassri-sidebar-rail); padding: 16px 12px; }
 .glassri-adaptive-sidebar__head {
@@ -3453,7 +3453,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   overflow: hidden;
   max-width: 170px;
   opacity: 1;
-  transition: max-width 0.55s var(--glassri-wavec-spring), opacity 0.3s var(--glassri-wavec-glide), transform 0.55s var(--glassri-wavec-spring);
+  transition: max-width 0.3s var(--glassri-wavec-spring), opacity 0.3s var(--glassri-wavec-glide), transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar--collapsed .glassri-adaptive-sidebar__brand {
   max-width: 0;
@@ -3480,7 +3480,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   justify-content: center;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: transform 0.45s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide), border-color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide), border-color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-adaptive-sidebar__toggle:hover,
 .glassri-agent-panel__toggle:hover { color: var(--glassri-ivory); transform: scale(1.07); background: rgba(201, 168, 106, 0.14); }
@@ -3500,7 +3500,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   overflow: hidden;
   max-height: 36px;
   opacity: 1;
-  transition: opacity 0.3s var(--glassri-wavec-glide), max-height 0.55s var(--glassri-wavec-spring), padding 0.55s var(--glassri-wavec-spring);
+  transition: opacity 0.3s var(--glassri-wavec-glide), max-height 0.3s var(--glassri-wavec-spring), padding 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar--collapsed .glassri-adaptive-sidebar__heading {
   opacity: 0;
@@ -3528,7 +3528,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.35s var(--glassri-wavec-glide), color 0.35s var(--glassri-wavec-glide), border-color 0.35s var(--glassri-wavec-glide), padding 0.55s var(--glassri-wavec-spring), transform 0.35s var(--glassri-wavec-spring);
+  transition: background-color 0.3s var(--glassri-wavec-glide), color 0.3s var(--glassri-wavec-glide), border-color 0.3s var(--glassri-wavec-glide), padding 0.3s var(--glassri-wavec-spring), transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar__item:hover { color: var(--glassri-ivory); background: rgba(255, 255, 255, 0.08); }
 .glassri-adaptive-sidebar__item:active { transform: scale(0.98); }
@@ -3545,7 +3545,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   text-align: center;
   font-size: 17px;
   line-height: 1;
-  transition: transform 0.5s var(--glassri-wavec-spring);
+  transition: transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar__item[aria-current="page"] .glassri-adaptive-sidebar__icon {
   color: var(--glassri-champagne-bright);
@@ -3556,7 +3556,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   max-width: 150px;
   opacity: 1;
   transform: translateX(0);
-  transition: max-width 0.55s var(--glassri-wavec-spring), opacity 0.3s var(--glassri-wavec-glide), transform 0.55s var(--glassri-wavec-spring);
+  transition: max-width 0.3s var(--glassri-wavec-spring), opacity 0.3s var(--glassri-wavec-glide), transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar__count {
   margin-left: auto;
@@ -3568,7 +3568,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: rgba(201, 168, 106, 0.28);
   background: color-mix(in srgb, var(--glassri-champagne) 28%, transparent);
   color: var(--glassri-champagne-bright);
-  transition: all 0.5s var(--glassri-wavec-spring);
+  transition: all 0.3s var(--glassri-wavec-spring);
 }
 .glassri-adaptive-sidebar--collapsed .glassri-adaptive-sidebar__item {
   justify-content: center;
@@ -3614,7 +3614,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  animation: glassri-fade 0.35s var(--glassri-wavec-glide, var(--glassri-ease));
+  animation: glassri-fade 0.3s var(--glassri-wavec-glide, var(--glassri-ease));
   transition: opacity 0.3s var(--glassri-ease);
 }
 .glassri-sheet-backdrop__hit {
@@ -3634,11 +3634,11 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-bottom: 0;
   border-radius: 30px 30px 0 0;
   padding: 8px 20px calc(20px + env(safe-area-inset-bottom, 0px));
-  animation: glassri-sheet-rise 0.65s var(--glassri-wavec-spring);
+  animation: glassri-sheet-rise 0.3s var(--glassri-wavec-spring);
   transition:
-    height 0.65s var(--glassri-wavec-spring),
-    transform 0.65s var(--glassri-wavec-spring),
-    border-radius 0.5s var(--glassri-wavec-glide);
+    height 0.3s var(--glassri-wavec-spring),
+    transform 0.3s var(--glassri-wavec-spring),
+    border-radius 0.3s var(--glassri-wavec-glide);
   will-change: transform;
 }
 @keyframes glassri-sheet-rise {
@@ -3646,7 +3646,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 }
 .glassri-sheet--full { border-radius: 18px 18px 0 0; }
 .glassri-sheet--dragging { transition: none; animation: none; user-select: none; -webkit-user-select: none; }
-.glassri-sheet--closing { transition: transform 0.32s var(--glassri-wavec-glide); }
+.glassri-sheet--closing { transition: transform 0.3s var(--glassri-wavec-glide); }
 .glassri-sheet__grab {
   flex: none;
   cursor: grab;
@@ -3663,7 +3663,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   margin: 4px auto 12px;
   border-radius: var(--glassri-radius-pill);
   background: var(--glassri-ivory-faint);
-  transition: transform 0.4s var(--glassri-wavec-spring), background-color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), background-color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-sheet--dragging .glassri-sheet__handle {
   transform: scaleX(1.25);
@@ -3694,7 +3694,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border: 1px solid var(--glassri-border);
   background: rgba(255, 255, 255, 0.14);
   cursor: pointer;
-  transition: transform 0.45s var(--glassri-wavec-spring), background-color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), background-color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-sheet__detent:hover { transform: scale(1.3); }
 .glassri-sheet__detent:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -3733,7 +3733,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   gap: 0;
   max-width: 100%;
-  transition: gap 0.6s var(--glassri-wavec-spring);
+  transition: gap 0.3s var(--glassri-wavec-spring);
 }
 .glassri-search-morph--open { gap: 12px; }
 .glassri-search-morph__field {
@@ -3752,10 +3752,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   overflow: hidden;
   transition:
-    width 0.65s var(--glassri-wavec-spring),
-    border-color 0.35s var(--glassri-wavec-glide),
-    box-shadow 0.35s var(--glassri-wavec-glide),
-    transform 0.45s var(--glassri-wavec-spring);
+    width 0.3s var(--glassri-wavec-spring),
+    border-color 0.3s var(--glassri-wavec-glide),
+    box-shadow 0.3s var(--glassri-wavec-glide),
+    transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-search-morph--open .glassri-search-morph__field {
   width: min(420px, calc(100vw - 150px));
@@ -3785,7 +3785,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: transform 0.5s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-search-morph__button:hover { color: var(--glassri-champagne-bright); transform: scale(1.1); }
 .glassri-search-morph__button:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); }
@@ -3802,14 +3802,14 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   opacity: 0;
   transform: translateX(-8px);
   visibility: hidden;
-  transition: opacity 0.35s var(--glassri-wavec-glide), transform 0.55s var(--glassri-wavec-spring), visibility 0s linear 0.4s;
+  transition: opacity 0.3s var(--glassri-wavec-glide), transform 0.3s var(--glassri-wavec-spring), visibility 0s linear 0.16s;
 }
 .glassri-search-morph__input::placeholder { color: var(--glassri-ivory-faint); }
 .glassri-search-morph--open .glassri-search-morph__input {
   opacity: 1;
   transform: translateX(0);
   visibility: visible;
-  transition: opacity 0.35s var(--glassri-wavec-glide) 0.12s, transform 0.55s var(--glassri-wavec-spring) 0.08s, visibility 0s;
+  transition: opacity 0.3s var(--glassri-wavec-glide) 0.12s, transform 0.3s var(--glassri-wavec-spring) 0.08s, visibility 0s;
 }
 /* Cancel splits off as its own pill, gap and all. */
 .glassri-search-morph__cancel {
@@ -3835,11 +3835,11 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition:
-    max-width 0.6s var(--glassri-wavec-spring),
-    padding 0.6s var(--glassri-wavec-spring),
-    opacity 0.35s var(--glassri-wavec-glide),
-    transform 0.6s var(--glassri-wavec-spring),
-    visibility 0s linear 0.45s;
+    max-width 0.3s var(--glassri-wavec-spring),
+    padding 0.3s var(--glassri-wavec-spring),
+    opacity 0.3s var(--glassri-wavec-glide),
+    transform 0.3s var(--glassri-wavec-spring),
+    visibility 0s linear 0.16s;
 }
 .glassri-search-morph--open .glassri-search-morph__cancel {
   max-width: 130px;
@@ -3848,10 +3848,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   visibility: visible;
   transform: translateX(0) scale(1);
   transition:
-    max-width 0.6s var(--glassri-wavec-spring) 0.08s,
-    padding 0.6s var(--glassri-wavec-spring) 0.08s,
-    opacity 0.35s var(--glassri-wavec-glide) 0.14s,
-    transform 0.6s var(--glassri-wavec-spring) 0.08s,
+    max-width 0.3s var(--glassri-wavec-spring) 0.08s,
+    padding 0.3s var(--glassri-wavec-spring) 0.08s,
+    opacity 0.3s var(--glassri-wavec-glide) 0.14s,
+    transform 0.3s var(--glassri-wavec-spring) 0.08s,
     visibility 0s;
 }
 .glassri-search-morph__cancel:hover { background: var(--glassri-surface-strong); box-shadow: var(--glassri-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.22); filter: brightness(1.08); }
@@ -3868,7 +3868,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   flex-direction: column;
   gap: 12px;
   overflow: hidden;
-  transition: width 0.65s var(--glassri-wavec-spring), padding 0.65s var(--glassri-wavec-spring);
+  transition: width 0.3s var(--glassri-wavec-spring), padding 0.3s var(--glassri-wavec-spring);
 }
 .glassri-agent-panel--rail { width: var(--glassri-sidebar-rail); padding: 16px 12px; align-items: center; }
 .glassri-agent-panel__head {
@@ -3891,7 +3891,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex;
   flex-direction: column;
   gap: 16px;
-  animation: glassri-panel-unfold 0.55s var(--glassri-wavec-spring);
+  animation: glassri-panel-unfold 0.3s var(--glassri-wavec-spring);
 }
 @keyframes glassri-panel-unfold {
   from { opacity: 0; transform: translateX(14px); }
@@ -3901,7 +3901,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  animation: glassri-panel-unfold 0.45s var(--glassri-wavec-spring);
+  animation: glassri-panel-unfold 0.3s var(--glassri-wavec-spring);
 }
 .glassri-agent-panel__rail-btn {
   appearance: none;
@@ -3919,7 +3919,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.45s var(--glassri-wavec-spring), border-color 0.3s var(--glassri-wavec-glide), background-color 0.3s var(--glassri-wavec-glide);
+  transition: transform 0.3s var(--glassri-wavec-spring), border-color 0.3s var(--glassri-wavec-glide), background-color 0.3s var(--glassri-wavec-glide);
 }
 .glassri-agent-panel__rail-btn:hover { transform: scale(1.07); background: rgba(201, 168, 106, 0.14); }
 .glassri-agent-panel__rail-btn:active { transform: scale(0.94); }
@@ -3966,7 +3966,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   color: var(--glassri-ivory);
   font: inherit;
   cursor: pointer;
-  transition: background-color 0.35s var(--glassri-wavec-glide), border-color 0.35s var(--glassri-wavec-glide), transform 0.35s var(--glassri-wavec-spring);
+  transition: background-color 0.3s var(--glassri-wavec-glide), border-color 0.3s var(--glassri-wavec-glide), transform 0.3s var(--glassri-wavec-spring);
 }
 .glassri-agent-panel__agent:hover { background: rgba(255, 255, 255, 0.07); }
 .glassri-agent-panel__agent:active { transform: scale(0.985); }
@@ -4135,7 +4135,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
     inset 0 1px 0 rgba(255, 255, 255, calc(0.1 + var(--glassri-material-edge, 0.35) * 0.3)),
     inset var(--glassri-material-fringe, 0px) 0 0 rgba(255, 143, 171, 0.35),
     inset calc(var(--glassri-material-fringe, 0px) * -1) 0 0 rgba(110, 168, 255, 0.35);
-  transition: box-shadow 0.4s var(--glassri-wavec-glide), backdrop-filter 0.4s var(--glassri-wavec-glide);
+  transition: box-shadow 0.3s var(--glassri-wavec-glide), backdrop-filter 0.3s var(--glassri-wavec-glide);
 }
 .glassri-material-dials__preview-dot {
   width: 18px;
@@ -4174,7 +4174,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: padding 0.5s var(--glassri-wavec-spring), gap 0.5s var(--glassri-wavec-spring), border-color 0.35s var(--glassri-wavec-glide), transform 0.45s var(--glassri-wavec-spring);
+  transition: padding 0.3s var(--glassri-wavec-spring), gap 0.3s var(--glassri-wavec-spring), border-color 0.3s var(--glassri-wavec-glide), transform 0.3s var(--glassri-wavec-spring);
 }
 @supports (corner-shape: squircle) {
   .glassri-cq-card { corner-shape: squircle; }
@@ -4275,7 +4275,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-appearance__swatch--deep-dome { background: radial-gradient(120% 140% at 30% 20%, rgba(255,255,255,0.4), rgba(20,24,32,0.55)); }
 .glassri-menu, .glassri-popover, .glassri-combobox__list { transform-origin: top center; }
 @media (prefers-reduced-motion: no-preference) {
-  .glassri-menu, .glassri-popover, .glassri-combobox__list { animation: glassri-morph-in 0.42s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)); }
+  .glassri-menu, .glassri-popover, .glassri-combobox__list { animation: glassri-morph-in 0.3s var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)); }
 }
 @keyframes glassri-morph-in {
   from { opacity: 0; transform: scale(0.86, 0.7) translateY(-6px); }
@@ -4315,7 +4315,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne, #c9a86a), var(--glassri-champagne-bright, #e6c98c));
-  transition: width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 /* Voice orb */
@@ -4448,10 +4448,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   -webkit-backdrop-filter: var(--glassri-blur-md, blur(16px) saturate(150%));
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition:
-    transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+    transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -4572,7 +4572,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-conversation-bar__action:hover { transform: translateY(-1px); }
 .glassri-conversation-bar__action:active { transform: scale(0.94); }
@@ -4687,7 +4687,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   justify-content: center;
   color: #241a08;
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-streak__day--done .glassri-streak__check {
   background: linear-gradient(160deg, #e9d3a2, #c9a86a);
@@ -5166,7 +5166,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-map__controls button:hover { background: rgba(255, 255, 255, 0.14); }
 .glassri-map__controls button:active { transform: scale(0.92); }
@@ -5228,7 +5228,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-map-marker__pin:hover { transform: rotate(-45deg) translate(2px, -2px) scale(1.08); }
 .glassri-map-marker__pin:focus-visible {
@@ -5254,7 +5254,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: glassri-fam-pop var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: glassri-fam-pop var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) both;
   transform-origin: bottom center;
 }
 .glassri-map-marker__popup strong {
@@ -5326,7 +5326,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   inset: 0 auto 0 0;
   border-radius: inherit;
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne, #c9a86a), var(--glassri-champagne-bright, #e6c98c));
-  transition: width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-route__traveler {
   position: absolute;
@@ -5338,7 +5338,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(160deg, #f0dcb2, #c9a86a);
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: left var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: left var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   z-index: 1;
 }
 .glassri-route__node {
@@ -5396,7 +5396,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-size: 13.5px;
   font-weight: 650;
   cursor: pointer;
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-cluster-pill strong {
   font-family: var(--glassri-font-display);
@@ -5439,7 +5439,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14));
   border: 1px solid var(--glassri-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--glassri-shadow-sm);
-  transition: transform var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform, width;
   pointer-events: none;
 }
@@ -5458,7 +5458,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-pill, 999px);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-view-switcher__option:hover { color: var(--glassri-ivory); }
 .glassri-view-switcher__option[aria-checked="true"] { color: var(--glassri-ivory); }
@@ -5508,7 +5508,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   padding: 8px 16px;
   border-radius: var(--glassri-radius-pill, 999px);
   cursor: pointer;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__zoom button:active { transform: scale(0.95); }
 .glassri-gantt__zoom button:focus-visible {
@@ -5661,9 +5661,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   user-select: none;
   /* Spring settle after a drag or keyboard move. Dragging removes it. */
   transition:
-    left var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    width var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    box-shadow var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+    left var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    width var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__bar:hover { filter: brightness(1.08); }
 .glassri-gantt__bar:focus-visible {
@@ -5726,7 +5726,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   transform: translate(-50%, -50%);
   background: rgba(255, 255, 255, 0.85);
   opacity: 0;
-  transition: opacity var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__bar:hover .glassri-gantt__handle::after,
 .glassri-gantt__bar:focus-visible .glassri-gantt__handle::after { opacity: 1; }
@@ -5746,7 +5746,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: left var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: left var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__milestone span {
   width: 17px;
@@ -5756,7 +5756,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05)), var(--glassri-gantt-color);
   border: 1.5px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__milestone:hover span { transform: rotate(45deg) scale(1.18); }
 .glassri-gantt__milestone:focus-visible {
@@ -5850,7 +5850,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-attach-chip--error { border-color: rgba(255, 122, 122, 0.65); }
 .glassri-attach-chip__icon {
@@ -5897,9 +5897,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-attach-chip__remove:hover { background: rgba(255, 122, 122, 0.22); color: var(--glassri-ivory); transform: scale(1.08); }
 .glassri-attach-chip__remove:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -5917,7 +5917,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   width: 100%;
   transform-origin: left;
   background: linear-gradient(90deg, var(--glassri-champagne), var(--glassri-champagne-bright));
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 
 /* Branch picker */
@@ -5947,9 +5947,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-branch__btn:hover:not(:disabled) { background: rgba(201, 168, 106, 0.2); color: var(--glassri-ivory); transform: scale(1.1); }
 .glassri-branch__btn:active:not(:disabled) { transform: scale(0.94); }
@@ -5981,7 +5981,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-reasoning__head:hover { background: rgba(255, 255, 255, 0.055); }
 .glassri-reasoning__head:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); }
@@ -5996,7 +5996,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-reasoning__chevron {
   flex: none;
   color: var(--glassri-champagne);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-reasoning__head[aria-expanded="true"] .glassri-reasoning__chevron { transform: rotate(180deg); }
 .glassri-reasoning__mark {
@@ -6032,7 +6032,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex;
   flex-direction: column;
   gap: 12px;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-reasoning__step { display: flex; gap: 12px; align-items: flex-start; }
 .glassri-reasoning__step-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
@@ -6170,10 +6170,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   cursor: pointer;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-suggestions__chip span { color: var(--glassri-champagne); font-size: 11px; }
 .glassri-suggestions__chip:hover:not(:disabled) {
@@ -6192,7 +6192,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   gap: 4px;
   max-height: 320px;
   overflow-y: auto;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-slash__empty { margin: 0; padding: 12px 16px; font-size: 13.5px; color: var(--glassri-ivory-faint); }
 .glassri-slash__item {
@@ -6209,7 +6209,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-slash__item--active { background: rgba(201, 168, 106, 0.16); }
 .glassri-slash__item:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); }
@@ -6261,9 +6261,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   cursor: pointer;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-composer__attach:hover:not(:disabled) { transform: translateY(-1px); color: var(--glassri-ivory); background: rgba(201, 168, 106, 0.14); }
 .glassri-composer__attach:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -6286,7 +6286,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-weight: 750;
   font-size: 15px;
   pointer-events: none;
-  animation: glassri-depth-rise var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-composer--dragging .glassri-prompt { border-color: rgba(201, 168, 106, 0.8); }
 
@@ -6337,9 +6337,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   height: var(--glassri-control-sm);
   padding: 0 var(--glassri-pad-control-x);
   border-radius: var(--glassri-radius-pill);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-chart-a11y__toggle button:hover { color: var(--glassri-ivory); }
 .glassri-chart-a11y__toggle button:active { transform: scale(0.95); }
@@ -6348,7 +6348,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   color: #241a08;
 }
 .glassri-chart-a11y__toggle button:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
-.glassri-chart-table { animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)); }
+.glassri-chart-table { animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)); }
 .glassri-chart-table__table { min-width: 0; }
 .glassri-chart-table__table th[scope="row"] {
   text-align: left;
@@ -6378,7 +6378,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.glassri-crosshair__bar { opacity: 0.55; transition: opacity var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)); }
+.glassri-crosshair__bar { opacity: 0.55; transition: opacity var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)); }
 .glassri-crosshair__bar--active { opacity: 1; }
 .glassri-crosshair__rule {
   stroke: rgba(201, 168, 106, 0.65);
@@ -6413,8 +6413,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   font-variant-numeric: tabular-nums;
   color: var(--glassri-ivory);
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-heatmap__cell--strong { color: #241a08; }
 .glassri-heatmap__cell:hover { transform: scale(1.05); background: rgba(201, 168, 106, 0.14); }
@@ -6466,7 +6466,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-radar__series {
   stroke-width: 2.4;
   stroke-linejoin: round;
-  animation: glassri-depth-rise var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-radar__legend {
   list-style: none;
@@ -6546,9 +6546,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   padding: 0 var(--glassri-pad-control-x);
   border-radius: var(--glassri-radius-pill);
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-liveline__toggle:hover { transform: translateY(-1px); color: var(--glassri-ivory); background: rgba(201, 168, 106, 0.14); }
 .glassri-liveline__toggle:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -6558,7 +6558,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: d var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: d var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-liveline__line--instant { transition: none; }
 .glassri-liveline__dot { fill: var(--glassri-ink); stroke-width: 2.6; }
@@ -6579,7 +6579,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   fill: none;
   stroke-width: 18;
   stroke-linecap: round;
-  transition: d var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  transition: d var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-gauge__tick { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.6; stroke-linecap: round; }
 .glassri-light .glassri-gauge__tick { stroke: rgba(23, 26, 33, 0.35); }
@@ -6663,8 +6663,8 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: border-color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)),
-    box-shadow var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: border-color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)),
+    box-shadow var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-number:focus-within { border-color: rgba(201, 168, 106, 0.75); box-shadow: var(--glassri-focus); }
 .glassri-number--error { border-color: rgba(255, 122, 122, 0.8); }
@@ -6711,9 +6711,9 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-number__step:hover:not(:disabled) { background: rgba(201, 168, 106, 0.2); transform: scale(1.05); }
 .glassri-number__step:active:not(:disabled) { transform: scale(0.94); }
@@ -6739,10 +6739,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    box-shadow var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    box-shadow var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-otp-field__cell--filled { border-color: rgba(201, 168, 106, 0.55); background: rgba(201, 168, 106, 0.1); }
 .glassri-otp-field__cell:focus,
@@ -6799,7 +6799,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   width: 100%;
   transform-origin: left;
   border-radius: var(--glassri-radius-pill);
-  transition: transform var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-meter__tick {
   position: absolute;
@@ -6849,10 +6849,10 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-nested);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-toolbar__item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--glassri-ivory); transform: translateY(-1px); }
 .glassri-toolbar__item:active:not(:disabled) { transform: scale(0.96); }
@@ -6878,7 +6878,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-toolbar__menu-item {
   appearance: none;
@@ -6896,7 +6896,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-toolbar__menu-item:hover:not(:disabled),
 .glassri-toolbar__menu-item:focus-visible { background: rgba(201, 168, 106, 0.15); outline: none; }
@@ -6914,7 +6914,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
   .glassri-toolbar__menu {
     animation: none;
   }
-  .glassri-reasoning__spinner { animation-duration: 1.6s; }
+  .glassri-reasoning__spinner { animation-duration: 0.3s; }
   .glassri-liveline__pulse,
   .glassri-liveline__dot--pulse { animation: none; }
   .glassri-liveline__line,
@@ -7052,7 +7052,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-ticker__strip {
   display: flex;
   flex-direction: column;
-  transition: transform 0.85s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
 }
 .glassri-ticker__digit {
@@ -7200,7 +7200,7 @@ a.glassri-citation:focus-visible { outline: none; box-shadow: var(--glassri-focu
 .glassri-letter-swap__strip {
   display: flex;
   flex-direction: column;
-  transition: transform 0.42s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
 }
 .glassri-letter-swap__letter {
@@ -7429,7 +7429,7 @@ button:focus-visible .glassri-letter-swap__strip,
   border-radius: var(--glassri-radius-pill);
   background: linear-gradient(160deg, rgba(201, 168, 106, 0.85), rgba(140, 108, 58, 0.85));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.3);
-  transition: transform 0.45s var(--glassri-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1));
+  transition: transform 0.3s var(--glassri-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1));
 }
 .glassri-auth-tabs__indicator--right { transform: translateX(100%); }
 .glassri-auth-tabs__tab {
@@ -7486,7 +7486,7 @@ button:focus-visible .glassri-letter-swap__strip,
   height: var(--glassri-space-1);
   border-radius: var(--glassri-radius-pill);
   background: rgba(255, 255, 255, 0.14);
-  transition: background 0.35s var(--glassri-ease);
+  transition: background 0.3s var(--glassri-ease);
 }
 .glassri-password__bar--on-1 { background: var(--glassri-danger); }
 .glassri-password__bar--on-2 { background: #ffb35e; }
@@ -7557,15 +7557,15 @@ button:focus-visible .glassri-letter-swap__strip,
 .glassri-social-btn:disabled { opacity: 0.55; cursor: default; }
 
 .glassri-login-card__morph {
-  transition: height 0.5s var(--glassri-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
+  transition: height 0.3s var(--glassri-ease-spring, cubic-bezier(0.22, 1.2, 0.36, 1));
   overflow: hidden;
 }
-.glassri-login-card__body { animation: glassri-auth-in 0.45s var(--glassri-ease) both; }
+.glassri-login-card__body { animation: glassri-auth-in 0.3s var(--glassri-ease) both; }
 @keyframes glassri-auth-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.glassri-login-card__body--shake { animation: glassri-auth-in 0.45s var(--glassri-ease) both, glassri-auth-shake 0.45s var(--glassri-ease) 0.05s; }
+.glassri-login-card__body--shake { animation: glassri-auth-in 0.3s var(--glassri-ease) both, glassri-auth-shake 0.3s var(--glassri-ease) 0.05s; }
 @keyframes glassri-auth-shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-7px); }
@@ -7653,7 +7653,7 @@ button:focus-visible .glassri-letter-swap__strip,
   stroke-dashoffset: 145;
   transform: rotate(-90deg);
   transform-origin: center;
-  animation: glassri-auth-draw 0.7s var(--glassri-ease) forwards;
+  animation: glassri-auth-draw 0.3s var(--glassri-ease) forwards;
 }
 .glassri-auth-success__check {
   fill: none;
@@ -7663,7 +7663,7 @@ button:focus-visible .glassri-letter-swap__strip,
   stroke-linejoin: round;
   stroke-dasharray: 36;
   stroke-dashoffset: 36;
-  animation: glassri-auth-draw 0.45s var(--glassri-ease) 0.45s forwards;
+  animation: glassri-auth-draw 0.3s var(--glassri-ease) 0.16s forwards;
 }
 @keyframes glassri-auth-draw { to { stroke-dashoffset: 0; } }
 .glassri-auth-success__title {
@@ -7716,3 +7716,181 @@ button:focus-visible .glassri-letter-swap__strip,
   .glassri-auth-success__circle,
   .glassri-auth-success__check { stroke: CanvasText; }
 }
+
+/* ============================================================
+   Motion fixes 0.6.1: five premium micro-interaction rules.
+   1 Never linear for UI motion: ease-out, fast start, soft stop.
+     Linear stays only where rotation or visibility stepping needs it:
+     spinners and the tooltip visibility delay.
+   2 Stagger lists 40ms apart, capped, never all at once.
+   3 Buttons press to scale 0.96, then spring back.
+   4 UI animation runs 200 to 300ms. Ambient loops (pulse, wave
+     drift, shimmer, typing, caret, orb) and user-held progress
+     (hold to confirm) sit outside the cap by design.
+   5 Menus open from the button tapped, origin at the trigger edge.
+   ============================================================ */
+:root {
+  --glassri-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --glassri-press-scale: 0.96;
+  --glassri-stagger: 40ms;
+  --glassri-dur-fast: 200ms;
+  --glassri-dur: 260ms;
+  --glassri-dur-slow: 300ms;
+}
+
+/* Rule 3: one press scale for every button-like control, spring return.
+   Lensing thumbs, switch thumbs, check boxes, and drag surfaces keep
+   their own physics and sit outside this list. */
+.glassri-btn:active, .glassri-icon-btn:active, .glassri-tab:active,
+.glassri-segmented__option:active, .glassri-pagination__btn:active,
+.glassri-datepicker__day:active, .glassri-prompt__send:active,
+.glassri-chart__ranges button:active, .glassri-calendar__day:active,
+.glassri-filterbar__chip:active, .glassri-quickactions__btn:active,
+.glassri-appearance__look:active, .glassri-appearance__palette:active,
+.glassri-morph-menu__trigger:active, .glassri-morph-menu__item:active,
+.glassri-morph-select__trigger:active, .glassri-hold__button:active,
+.glassri-copy-pill:active, .glassri-share-bloom__trigger:active,
+.glassri-merge-button:active:not(:disabled),
+.glassri-adaptive-sidebar__toggle:active, .glassri-agent-panel__toggle:active,
+.glassri-adaptive-sidebar__item:active, .glassri-search-morph__cancel:active,
+.glassri-agent-panel__rail-btn:active, .glassri-agent-panel__agent:active,
+.glassri-voice-button:active, .glassri-conversation-bar__action:active,
+.glassri-map__controls button:active, .glassri-cluster-pill:active,
+.glassri-gantt__zoom button:active, .glassri-branch__btn:active:not(:disabled),
+.glassri-suggestions__chip:active:not(:disabled),
+.glassri-chart-a11y__toggle button:active,
+.glassri-number__step:active:not(:disabled),
+.glassri-toolbar__item:active:not(:disabled),
+.glassri-social-btn:active:not(:disabled),
+.glassri-pipeline__move:active:not(:disabled),
+.glassri-tabbar__item:active, .glassri-view-switcher__option:active {
+  transform: scale(var(--glassri-press-scale));
+}
+.glassri-cluster-pill--placed:active {
+  transform: translate(-50%, -50%) scale(var(--glassri-press-scale));
+}
+/* Spring back: transform returns on the spring curve. */
+.glassri-btn, .glassri-icon-btn, .glassri-tab, .glassri-segmented__option,
+.glassri-pagination__btn, .glassri-datepicker__day, .glassri-prompt__send,
+.glassri-social-btn, .glassri-voice-button, .glassri-merge-button,
+.glassri-copy-pill, .glassri-share-bloom__trigger {
+  transition-timing-function: var(--glassri-spring), var(--glassri-ease-out),
+    var(--glassri-ease-out), var(--glassri-ease-out), var(--glassri-ease-out),
+    var(--glassri-ease-out), var(--glassri-ease-out);
+}
+
+/* Rule 5: menus, popovers, and combobox lists grow from the trigger
+   edge. End-aligned panels anchor to the right edge of the trigger. */
+.glassri-menu, .glassri-popover, .glassri-combobox__list,
+.glassri-slash__list, .glassri-morph-select__panel {
+  transform-origin: top left;
+}
+.glassri-menu--end, .glassri-popover.glassri-menu--end {
+  transform-origin: top right;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .glassri-menu, .glassri-popover, .glassri-combobox__list {
+    animation: glassri-morph-in 260ms var(--glassri-spring);
+  }
+}
+
+/* Rule 2: stagger. Utility for any list, plus built-in list surfaces.
+   40ms steps, delay capped at the ninth item so long lists settle fast. */
+@keyframes glassri-stagger-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.glassri-stagger > *,
+.glassri-menu__item, .glassri-combobox__option, .glassri-command__item,
+.glassri-morph-menu__item, .glassri-morph-select__option,
+.glassri-slash__item, .glassri-activity__item, .glassri-agenda__item,
+.glassri-leaderboard__row, .glassri-points__row,
+.glassri-suggestions__chip, .glassri-funnel__row,
+.glassri-donut__legend li, .glassri-timeline__item {
+  animation: glassri-stagger-in 260ms var(--glassri-ease-out) both;
+}
+.glassri-stagger > *:nth-child(1),
+.glassri-menu__item:nth-child(1), .glassri-combobox__option:nth-child(1),
+.glassri-command__item:nth-child(1), .glassri-morph-menu__item:nth-child(1),
+.glassri-morph-select__option:nth-child(1), .glassri-slash__item:nth-child(1),
+.glassri-activity__item:nth-child(1), .glassri-agenda__item:nth-child(1),
+.glassri-leaderboard__row:nth-child(1), .glassri-points__row:nth-child(1),
+.glassri-suggestions__chip:nth-child(1), .glassri-funnel__row:nth-child(1),
+.glassri-donut__legend li:nth-child(1), .glassri-timeline__item:nth-child(1) { animation-delay: 0ms; }
+.glassri-stagger > *:nth-child(2),
+.glassri-menu__item:nth-child(2), .glassri-combobox__option:nth-child(2),
+.glassri-command__item:nth-child(2), .glassri-morph-menu__item:nth-child(2),
+.glassri-morph-select__option:nth-child(2), .glassri-slash__item:nth-child(2),
+.glassri-activity__item:nth-child(2), .glassri-agenda__item:nth-child(2),
+.glassri-leaderboard__row:nth-child(2), .glassri-points__row:nth-child(2),
+.glassri-suggestions__chip:nth-child(2), .glassri-funnel__row:nth-child(2),
+.glassri-donut__legend li:nth-child(2), .glassri-timeline__item:nth-child(2) { animation-delay: 40ms; }
+.glassri-stagger > *:nth-child(3),
+.glassri-menu__item:nth-child(3), .glassri-combobox__option:nth-child(3),
+.glassri-command__item:nth-child(3), .glassri-morph-menu__item:nth-child(3),
+.glassri-morph-select__option:nth-child(3), .glassri-slash__item:nth-child(3),
+.glassri-activity__item:nth-child(3), .glassri-agenda__item:nth-child(3),
+.glassri-leaderboard__row:nth-child(3), .glassri-points__row:nth-child(3),
+.glassri-suggestions__chip:nth-child(3), .glassri-funnel__row:nth-child(3),
+.glassri-donut__legend li:nth-child(3), .glassri-timeline__item:nth-child(3) { animation-delay: 80ms; }
+.glassri-stagger > *:nth-child(4),
+.glassri-menu__item:nth-child(4), .glassri-combobox__option:nth-child(4),
+.glassri-command__item:nth-child(4), .glassri-morph-menu__item:nth-child(4),
+.glassri-morph-select__option:nth-child(4), .glassri-slash__item:nth-child(4),
+.glassri-activity__item:nth-child(4), .glassri-agenda__item:nth-child(4),
+.glassri-leaderboard__row:nth-child(4), .glassri-points__row:nth-child(4),
+.glassri-suggestions__chip:nth-child(4), .glassri-funnel__row:nth-child(4),
+.glassri-donut__legend li:nth-child(4), .glassri-timeline__item:nth-child(4) { animation-delay: 120ms; }
+.glassri-stagger > *:nth-child(5),
+.glassri-menu__item:nth-child(5), .glassri-combobox__option:nth-child(5),
+.glassri-command__item:nth-child(5), .glassri-morph-menu__item:nth-child(5),
+.glassri-morph-select__option:nth-child(5), .glassri-slash__item:nth-child(5),
+.glassri-activity__item:nth-child(5), .glassri-agenda__item:nth-child(5),
+.glassri-leaderboard__row:nth-child(5), .glassri-points__row:nth-child(5),
+.glassri-suggestions__chip:nth-child(5), .glassri-funnel__row:nth-child(5),
+.glassri-donut__legend li:nth-child(5), .glassri-timeline__item:nth-child(5) { animation-delay: 160ms; }
+.glassri-stagger > *:nth-child(6),
+.glassri-menu__item:nth-child(6), .glassri-combobox__option:nth-child(6),
+.glassri-command__item:nth-child(6), .glassri-morph-menu__item:nth-child(6),
+.glassri-morph-select__option:nth-child(6), .glassri-slash__item:nth-child(6),
+.glassri-activity__item:nth-child(6), .glassri-agenda__item:nth-child(6),
+.glassri-leaderboard__row:nth-child(6), .glassri-points__row:nth-child(6),
+.glassri-suggestions__chip:nth-child(6), .glassri-funnel__row:nth-child(6),
+.glassri-donut__legend li:nth-child(6), .glassri-timeline__item:nth-child(6) { animation-delay: 200ms; }
+.glassri-stagger > *:nth-child(7),
+.glassri-menu__item:nth-child(7), .glassri-combobox__option:nth-child(7),
+.glassri-command__item:nth-child(7), .glassri-morph-menu__item:nth-child(7),
+.glassri-morph-select__option:nth-child(7), .glassri-slash__item:nth-child(7),
+.glassri-activity__item:nth-child(7), .glassri-agenda__item:nth-child(7),
+.glassri-leaderboard__row:nth-child(7), .glassri-points__row:nth-child(7),
+.glassri-suggestions__chip:nth-child(7), .glassri-funnel__row:nth-child(7),
+.glassri-donut__legend li:nth-child(7), .glassri-timeline__item:nth-child(7) { animation-delay: 240ms; }
+.glassri-stagger > *:nth-child(8),
+.glassri-menu__item:nth-child(8), .glassri-combobox__option:nth-child(8),
+.glassri-command__item:nth-child(8), .glassri-morph-menu__item:nth-child(8),
+.glassri-morph-select__option:nth-child(8), .glassri-slash__item:nth-child(8),
+.glassri-activity__item:nth-child(8), .glassri-agenda__item:nth-child(8),
+.glassri-leaderboard__row:nth-child(8), .glassri-points__row:nth-child(8),
+.glassri-suggestions__chip:nth-child(8), .glassri-funnel__row:nth-child(8),
+.glassri-donut__legend li:nth-child(8), .glassri-timeline__item:nth-child(8) { animation-delay: 280ms; }
+.glassri-stagger > *:nth-child(n+9),
+.glassri-menu__item:nth-child(n+9), .glassri-combobox__option:nth-child(n+9),
+.glassri-command__item:nth-child(n+9), .glassri-morph-menu__item:nth-child(n+9),
+.glassri-morph-select__option:nth-child(n+9), .glassri-slash__item:nth-child(n+9),
+.glassri-activity__item:nth-child(n+9), .glassri-agenda__item:nth-child(n+9),
+.glassri-leaderboard__row:nth-child(n+9), .glassri-points__row:nth-child(n+9),
+.glassri-suggestions__chip:nth-child(n+9), .glassri-funnel__row:nth-child(n+9),
+.glassri-donut__legend li:nth-child(n+9), .glassri-timeline__item:nth-child(n+9) { animation-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glassri-stagger > *,
+  .glassri-menu__item, .glassri-combobox__option, .glassri-command__item,
+  .glassri-morph-menu__item, .glassri-morph-select__option,
+  .glassri-slash__item, .glassri-activity__item, .glassri-agenda__item,
+  .glassri-leaderboard__row, .glassri-points__row,
+  .glassri-suggestions__chip, .glassri-funnel__row,
+  .glassri-donut__legend li, .glassri-timeline__item {
+    animation: none;
+  }
+}
+

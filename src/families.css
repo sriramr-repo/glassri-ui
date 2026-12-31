@@ -30,7 +30,7 @@
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne, #c9a86a), var(--glassri-champagne-bright, #e6c98c));
-  transition: width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 /* Voice orb */
@@ -163,10 +163,10 @@
   -webkit-backdrop-filter: var(--glassri-blur-md, blur(16px) saturate(150%));
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition:
-    transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+    transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -287,7 +287,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-conversation-bar__action:hover { transform: translateY(-1px); }
 .glassri-conversation-bar__action:active { transform: scale(0.94); }
@@ -402,7 +402,7 @@
   align-items: center;
   justify-content: center;
   color: #241a08;
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-streak__day--done .glassri-streak__check {
   background: linear-gradient(160deg, #e9d3a2, #c9a86a);
@@ -881,7 +881,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-map__controls button:hover { background: rgba(255, 255, 255, 0.14); }
 .glassri-map__controls button:active { transform: scale(0.92); }
@@ -943,7 +943,7 @@
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-map-marker__pin:hover { transform: rotate(-45deg) translate(2px, -2px) scale(1.08); }
 .glassri-map-marker__pin:focus-visible {
@@ -969,7 +969,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: glassri-fam-pop var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation: glassri-fam-pop var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)) both;
   transform-origin: bottom center;
 }
 .glassri-map-marker__popup strong {
@@ -1041,7 +1041,7 @@
   inset: 0 auto 0 0;
   border-radius: inherit;
   background: linear-gradient(90deg, #8c6c3a, var(--glassri-champagne, #c9a86a), var(--glassri-champagne-bright, #e6c98c));
-  transition: width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-route__traveler {
   position: absolute;
@@ -1053,7 +1053,7 @@
   background: linear-gradient(160deg, #f0dcb2, #c9a86a);
   border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: left var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: left var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   z-index: 1;
 }
 .glassri-route__node {
@@ -1111,7 +1111,7 @@
   font-size: 13.5px;
   font-weight: 650;
   cursor: pointer;
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-cluster-pill strong {
   font-family: var(--glassri-font-display);
@@ -1154,7 +1154,7 @@
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.14));
   border: 1px solid var(--glassri-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--glassri-shadow-sm);
-  transition: transform var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), width var(--glassri-dur-slow, 560ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)), width var(--glassri-dur-slow, 300ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform, width;
   pointer-events: none;
 }
@@ -1173,7 +1173,7 @@
   border-radius: var(--glassri-radius-pill, 999px);
   cursor: pointer;
   white-space: nowrap;
-  transition: color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-view-switcher__option:hover { color: var(--glassri-ivory); }
 .glassri-view-switcher__option[aria-checked="true"] { color: var(--glassri-ivory); }
@@ -1223,7 +1223,7 @@
   padding: 8px 16px;
   border-radius: var(--glassri-radius-pill, 999px);
   cursor: pointer;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), color var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), color var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1)), transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__zoom button:active { transform: scale(0.95); }
 .glassri-gantt__zoom button:focus-visible {
@@ -1376,9 +1376,9 @@
   user-select: none;
   /* Spring settle after a drag or keyboard move. Dragging removes it. */
   transition:
-    left var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    width var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
-    box-shadow var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+    left var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    width var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__bar:hover { filter: brightness(1.08); }
 .glassri-gantt__bar:focus-visible {
@@ -1441,7 +1441,7 @@
   transform: translate(-50%, -50%);
   background: rgba(255, 255, 255, 0.85);
   opacity: 0;
-  transition: opacity var(--glassri-dur-fast, 180ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: opacity var(--glassri-dur-fast, 200ms) var(--glassri-glide, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__bar:hover .glassri-gantt__handle::after,
 .glassri-gantt__bar:focus-visible .glassri-gantt__handle::after { opacity: 1; }
@@ -1461,7 +1461,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: left var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: left var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__milestone span {
   width: 17px;
@@ -1471,7 +1471,7 @@
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.05)), var(--glassri-gantt-color);
   border: 1.5px solid rgba(255, 255, 255, 0.7);
   box-shadow: var(--glassri-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 .glassri-gantt__milestone:hover span { transform: rotate(45deg) scale(1.18); }
 .glassri-gantt__milestone:focus-visible {

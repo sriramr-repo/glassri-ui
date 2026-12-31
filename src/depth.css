@@ -23,7 +23,7 @@
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-attach-chip--error { border-color: rgba(255, 122, 122, 0.65); }
 .glassri-attach-chip__icon {
@@ -70,9 +70,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-attach-chip__remove:hover { background: rgba(255, 122, 122, 0.22); color: var(--glassri-ivory); transform: scale(1.08); }
 .glassri-attach-chip__remove:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -90,7 +90,7 @@
   width: 100%;
   transform-origin: left;
   background: linear-gradient(90deg, var(--glassri-champagne), var(--glassri-champagne-bright));
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 
 /* Branch picker */
@@ -120,9 +120,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-branch__btn:hover:not(:disabled) { background: rgba(201, 168, 106, 0.2); color: var(--glassri-ivory); transform: scale(1.1); }
 .glassri-branch__btn:active:not(:disabled) { transform: scale(0.94); }
@@ -154,7 +154,7 @@
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-reasoning__head:hover { background: rgba(255, 255, 255, 0.055); }
 .glassri-reasoning__head:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); }
@@ -169,7 +169,7 @@
 .glassri-reasoning__chevron {
   flex: none;
   color: var(--glassri-champagne);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-reasoning__head[aria-expanded="true"] .glassri-reasoning__chevron { transform: rotate(180deg); }
 .glassri-reasoning__mark {
@@ -205,7 +205,7 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-reasoning__step { display: flex; gap: 12px; align-items: flex-start; }
 .glassri-reasoning__step-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
@@ -343,10 +343,10 @@
   cursor: pointer;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-suggestions__chip span { color: var(--glassri-champagne); font-size: 11px; }
 .glassri-suggestions__chip:hover:not(:disabled) {
@@ -365,7 +365,7 @@
   gap: 4px;
   max-height: 320px;
   overflow-y: auto;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-slash__empty { margin: 0; padding: 12px 16px; font-size: 13.5px; color: var(--glassri-ivory-faint); }
 .glassri-slash__item {
@@ -382,7 +382,7 @@
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-slash__item--active { background: rgba(201, 168, 106, 0.16); }
 .glassri-slash__item:focus-visible { outline: none; box-shadow: inset var(--glassri-focus); }
@@ -434,9 +434,9 @@
   cursor: pointer;
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-composer__attach:hover:not(:disabled) { transform: translateY(-1px); color: var(--glassri-ivory); background: rgba(201, 168, 106, 0.14); }
 .glassri-composer__attach:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -459,7 +459,7 @@
   font-weight: 750;
   font-size: 15px;
   pointer-events: none;
-  animation: glassri-depth-rise var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-composer--dragging .glassri-prompt { border-color: rgba(201, 168, 106, 0.8); }
 
@@ -510,9 +510,9 @@
   height: var(--glassri-control-sm);
   padding: 0 var(--glassri-pad-control-x);
   border-radius: var(--glassri-radius-pill);
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-chart-a11y__toggle button:hover { color: var(--glassri-ivory); }
 .glassri-chart-a11y__toggle button:active { transform: scale(0.95); }
@@ -521,7 +521,7 @@
   color: #241a08;
 }
 .glassri-chart-a11y__toggle button:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
-.glassri-chart-table { animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)); }
+.glassri-chart-table { animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)); }
 .glassri-chart-table__table { min-width: 0; }
 .glassri-chart-table__table th[scope="row"] {
   text-align: left;
@@ -551,7 +551,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.glassri-crosshair__bar { opacity: 0.55; transition: opacity var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)); }
+.glassri-crosshair__bar { opacity: 0.55; transition: opacity var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)); }
 .glassri-crosshair__bar--active { opacity: 1; }
 .glassri-crosshair__rule {
   stroke: rgba(201, 168, 106, 0.65);
@@ -586,8 +586,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--glassri-ivory);
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-heatmap__cell--strong { color: #241a08; }
 .glassri-heatmap__cell:hover { transform: scale(1.05); background: rgba(201, 168, 106, 0.14); }
@@ -639,7 +639,7 @@
 .glassri-radar__series {
   stroke-width: 2.4;
   stroke-linejoin: round;
-  animation: glassri-depth-rise var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-radar__legend {
   list-style: none;
@@ -719,9 +719,9 @@
   padding: 0 var(--glassri-pad-control-x);
   border-radius: var(--glassri-radius-pill);
   cursor: pointer;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-liveline__toggle:hover { transform: translateY(-1px); color: var(--glassri-ivory); background: rgba(201, 168, 106, 0.14); }
 .glassri-liveline__toggle:focus-visible { outline: none; box-shadow: var(--glassri-focus); }
@@ -731,7 +731,7 @@
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: d var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: d var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-liveline__line--instant { transition: none; }
 .glassri-liveline__dot { fill: var(--glassri-ink); stroke-width: 2.6; }
@@ -752,7 +752,7 @@
   fill: none;
   stroke-width: 18;
   stroke-linecap: round;
-  transition: d var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  transition: d var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-gauge__tick { stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.6; stroke-linecap: round; }
 .glassri-light .glassri-gauge__tick { stroke: rgba(23, 26, 33, 0.35); }
@@ -836,8 +836,8 @@
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: border-color var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease)),
-    box-shadow var(--glassri-dur, 320ms) var(--glassri-glide, var(--glassri-ease));
+  transition: border-color var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease)),
+    box-shadow var(--glassri-dur, 260ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-number:focus-within { border-color: rgba(201, 168, 106, 0.75); box-shadow: var(--glassri-focus); }
 .glassri-number--error { border-color: rgba(255, 122, 122, 0.8); }
@@ -884,9 +884,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-number__step:hover:not(:disabled) { background: rgba(201, 168, 106, 0.2); transform: scale(1.05); }
 .glassri-number__step:active:not(:disabled) { transform: scale(0.94); }
@@ -912,10 +912,10 @@
   backdrop-filter: var(--glassri-blur);
   -webkit-backdrop-filter: var(--glassri-blur);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  transition: transform var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    box-shadow var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    box-shadow var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-otp-field__cell--filled { border-color: rgba(201, 168, 106, 0.55); background: rgba(201, 168, 106, 0.1); }
 .glassri-otp-field__cell:focus,
@@ -972,7 +972,7 @@
   width: 100%;
   transform-origin: left;
   border-radius: var(--glassri-radius-pill);
-  transition: transform var(--glassri-dur-slow, 560ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-slow, 300ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-meter__tick {
   position: absolute;
@@ -1022,10 +1022,10 @@
   border-radius: var(--glassri-radius-nested);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform var(--glassri-dur-fast, 180ms) var(--glassri-spring, var(--glassri-ease)),
-    background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    border-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease)),
-    color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: transform var(--glassri-dur-fast, 200ms) var(--glassri-spring, var(--glassri-ease)),
+    background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    border-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease)),
+    color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-toolbar__item:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); color: var(--glassri-ivory); transform: translateY(-1px); }
 .glassri-toolbar__item:active:not(:disabled) { transform: scale(0.96); }
@@ -1051,7 +1051,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  animation: glassri-depth-rise var(--glassri-dur, 320ms) var(--glassri-spring, var(--glassri-ease));
+  animation: glassri-depth-rise var(--glassri-dur, 260ms) var(--glassri-spring, var(--glassri-ease));
 }
 .glassri-toolbar__menu-item {
   appearance: none;
@@ -1069,7 +1069,7 @@
   border-radius: var(--glassri-radius-sm);
   cursor: pointer;
   text-align: left;
-  transition: background-color var(--glassri-dur-fast, 180ms) var(--glassri-glide, var(--glassri-ease));
+  transition: background-color var(--glassri-dur-fast, 200ms) var(--glassri-glide, var(--glassri-ease));
 }
 .glassri-toolbar__menu-item:hover:not(:disabled),
 .glassri-toolbar__menu-item:focus-visible { background: rgba(201, 168, 106, 0.15); outline: none; }
@@ -1087,7 +1087,7 @@
   .glassri-toolbar__menu {
     animation: none;
   }
-  .glassri-reasoning__spinner { animation-duration: 1.6s; }
+  .glassri-reasoning__spinner { animation-duration: 0.3s; }
   .glassri-liveline__pulse,
   .glassri-liveline__dot--pulse { animation: none; }
   .glassri-liveline__line,
@@ -1126,3 +1126,4 @@
   .glassri-light .glassri-otp-field__cell,
   .glassri-light .glassri-liveline__toggle { background: #ffffff; }
 }
+

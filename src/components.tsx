@@ -2263,8 +2263,8 @@ export function GlassBarChart({ data, label = "Segment revenue", formatValue = m
                 style={{
                   transform: `scaleY(${point.value / max})`,
                   background: `linear-gradient(180deg, ${TONE_HEX[point.tone ?? "champagne"]}, rgba(255,255,255,0.12))`,
-                  transitionDelay: `${index * 70}ms`,
-                  animationDelay: `${index * 70}ms`,
+                  transitionDelay: `${index * 40}ms`,
+                  animationDelay: `${index * 40}ms`,
                 }}
               />
             </span>
@@ -2358,7 +2358,7 @@ export function GlassFunnelChart({ data, label = "Pipeline funnel", formatValue 
                   style={{
                     transform: `scaleX(${point.value / max})`,
                     background: `linear-gradient(90deg, ${TONE_HEX[point.tone ?? "champagne"]}, rgba(255,255,255,0.14))`,
-                    animationDelay: `${index * 90}ms`,
+                    animationDelay: `${index * 40}ms`,
                   }}
                 />
               </span>

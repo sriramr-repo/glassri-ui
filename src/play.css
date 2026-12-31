@@ -95,7 +95,7 @@
 .glassri-ticker__strip {
   display: flex;
   flex-direction: column;
-  transition: transform 0.85s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
 }
 .glassri-ticker__digit {
@@ -243,7 +243,7 @@
 .glassri-letter-swap__strip {
   display: flex;
   flex-direction: column;
-  transition: transform 0.42s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  transition: transform 0.3s var(--glassri-ease, cubic-bezier(0.22, 1, 0.36, 1));
   will-change: transform;
 }
 .glassri-letter-swap__letter {

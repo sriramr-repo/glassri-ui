@@ -2,7 +2,7 @@
 
 Glass, cut like a jewel.
 
-Glassri UI is a luxury glass component pack for React, version 0.6.0. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, auth login pages, voice, gamification, maps, gantt timelines, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second.
+Glassri UI is a luxury glass component pack for React, version 0.6.1. Matte Liquid Glass surfaces with rim refraction, champagne accents, accessible controls, auth login pages, voice, gamification, maps, gantt timelines, AI depth, CRM, Liquid, and play sets, and zero runtime dependencies. Reading first, glass second.
 
 ## Install
 
@@ -172,6 +172,8 @@ Recipes are compositions of existing components, framed in the demo Play tab. Th
 
 ## Design rules
 
+Full rule set in [docs/design-rules.md](docs/design-rules.md), the arsenal: material, spacing, color jobs, five motion rules, interaction, layout.
+
 - Matte Liquid Glass glassmorphism on every surface: translucent panels, backdrop blur, hairline luminous borders, soft inner highlight, depth layered over the ambient background, zero flat opaque panels. A soft inner light, never glare, never reflection streaks.
 - Champagne gold for the moments that matter. Emerald, sapphire, amethyst, and rose as supporting tones.
 - Symmetry and one font scale across phone, tablet, and desktop.
@@ -179,7 +181,7 @@ Recipes are compositions of existing components, framed in the demo Play tab. Th
 - Six number audit standard: before shipping a surface, grep its margin, padding, and gap values. Any number outside 4, 8, 12, 16, 20, 32, and 0 fails the audit and rounds to the nearest token, gaps toward 12, card padding to 20, section breaks to 32. The hero top at 64, exactly two section gaps, is the one named exception.
 - Color jobs, one job per color: champagne for primary and selected, emerald for success and live, sapphire for information and answered, rose for attention, danger red for destructive. One champagne border per view. Hover shifts background and shadow, never adds a border, so the single champagne border keeps its meaning.
 - Snap fit everything automatically: auto-fit grids reflow and fill width evenly at every viewport, the pipeline board scroll-snaps column to column, drag and drop settles with a spring, sliders and indicators snap to values and items, charts fit their glass containers on resize.
-- Smooth as butter motion: one shared spring-like easing language, transform and opacity only, hover and press states on every interactive element, overlays that animate in and out, and tab content that slides in the same direction as the indicator.
+- Smooth as butter motion, five rules: never linear for UI motion, ease-out with a fast start and a soft stop (`--glassri-ease-out`), linear stays only for spinner rotation and visibility stepping. Stagger lists 40ms apart (`--glassri-stagger`, `.glassri-stagger` utility plus built-in menu, command, activity, leaderboard, and chart list surfaces, delay capped at 320ms). Buttons press to scale 0.96 (`--glassri-press-scale`), then spring back. UI animation runs 200 to 300ms (`--glassri-dur-fast: 200ms`, `--glassri-dur: 260ms`, `--glassri-dur-slow: 300ms`), ambient loops and user-held progress sit outside the cap. Menus, popovers, and combobox lists open from the button tapped, transform origin at the trigger edge. Transform and opacity only, tab content slides in the same direction as the indicator.
 - Accessibility built in: labels, roles, visible two-tone focus rings, keyboard support, `prefers-reduced-motion`, `prefers-reduced-transparency`, `prefers-contrast`, and `forced-colors` tiers, plus a manual solid surfaces toggle.
 - Material system: five elevation levels, regular and clear variants (clear carries a 35 percent dimming layer over bright content), named looks (Clear Crystal, Frost Veil, Prism Warp, Deep Dome), one light direction token, noise microtexture, asymmetric rim light, gemstone theme token sets.
 - Refraction tiers: Chromium bends light at the rim through an SVG displacement map, Safari and Firefox take the frost tier, reduced transparency and forced colors take the solid tier. Pin a tier with the `tier` prop or `data-glassri-tier` for testing.
